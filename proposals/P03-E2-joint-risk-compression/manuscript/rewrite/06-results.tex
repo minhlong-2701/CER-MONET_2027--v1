@@ -1,0 +1,40 @@
+\section{Results}\label{sec:results}
+\subsection{Primary method comparison}
+CER meets the recorded comparator objective within this exploratory study: all four required baselines are beaten on Synth-Gauss, Synth-$t_4$ and ETTh1 under the 104-test Holm correction. Electricity does not pass. Table~\ref{tab:primary} retains every required contrast with uncertainty. Across all 26 primary comparators, the respective corrected win counts are 24,26,23 and 1. These counts refer to the complete selection procedure, including its endpoint and Generic options. Table~\ref{tab:observed} exposes the strongest matched endpoint in the same primary family: CER beats observed-only refinement only on Synth-$t_4$ after correction. Negative marginal intervals on Synth-Gauss and Electricity do not meet the 104-test corrected criterion.
+
+\input{rewrite/table-observed}
+
+\input{rewrite/table-primary}
+
+On ETTh1, fair-Brier reductions relative to HAWQ-MSE, Fisher-NLL, TQS-PTQ and CovPres are approximately .00118, .00159, .00137 and .00467. The gains persist under the unchanged larger correction family and ordinary-score direction check. The matched observed-only comparison identifies how much of this gain requires the broader CER selector, beyond event-supervised training itself.
+
+\subsection{Target selection}
+The complete method selects Generic once, teacher-only once, observed-only six times, Mix 25 five times, Mix 50 five times and Mix 75 twice across 20 fits. ETTh1 uses observed-only in four of five seeds. Synth-$t_4$ uses an intermediate target in all five. Observed-only training thus supplies most deployed ETTh1 students, whereas intermediate targets supply every Synth-$t_4$ student.
+
+Table~\ref{tab:mechanisms} compares mixture-only selection with the matched arms. Both synthetic processes improve against Generic, TeacherEvent and ObservedEvent under the 12-test correction. On ETTh1, mixtures improve over Generic and teacher-only but are worse than observed-only: the fair difference is +.000283, with a 95\% interval of [.000066,.000540]. Electricity establishes no corrected mixture advantage. These controls establish the value of the selected target family on the synthetic processes. Its three-weight search budget and reused data leave bias--variance reduction as a possible explanation, rather than an identified cause.
+
+\input{rewrite/table-mechanisms}
+
+Figure~\ref{fig:qualitative} shows a fixed chronological ETTh1 event example, selected by the first observed positive event rather than model error or improvement. The event is the horizon-one aggregate exceedance above the training 95th percentile. The selected student in this seed is the observed-only arm, so the plot uses one combined legend entry for their coincident curves. Outcome markers identify event occurrences in this descriptive trace. The paired tests over all retained origins determine aggregate performance.
+
+\begin{columnfigure}[!htbp]\centering
+\includegraphics{figures/rewrite-qualitative.pdf}% drawn at \columnwidth (shared/paperstyle.py), not rescaled
+\caption{ETTh1 seed 0, horizon-one aggregate-95\% event. CER and observed-only coincide. The window surrounds the first observed event.}\label{fig:qualitative}
+\end{columnfigure}
+
+\subsection{Quality, storage and verification}
+Table~\ref{tab:resources} reports both CER and FP32 for every dataset. Selected weights occupy approximately one tenth of FP32 bytes. This is storage for packed weights. Maps, activations and sampling buffers are additional. The evaluated forward pass remains floating point, so the experiment does not establish device latency or energy savings. Electricity's selected MASE is .9995 versus .9742 for FP32, showing why development feasibility cannot be treated as a test-quality guarantee.
+
+\input{rewrite/table-resources}
+
+Figure~\ref{fig:mechanisms} separates the selected target distribution from per-seed target comparisons. All fits are included. Panel (a) counts five selected fits per dataset and names the target used by each deployed student. Panel (b) plots mixture-minus-observed fair-Brier differences in units of $10^{-4}$, with one point per training seed. Negative values favor mixtures. These descriptive views show selection and seed variation alongside the corrected aggregate tests.
+
+\begin{figure}[!htbp]\centering
+\includegraphics{figures/rewrite-mechanisms.pdf}% drawn at \textwidth (shared/paperstyle.py), not rescaled
+\caption{Target selection across all 20 fits (a) and per-seed mixture-minus-observed fair-Brier differences (b). Negative differences favor mixtures. Each dot is one seed, with horizontal jitter for readability. Black bars show seed means.}\label{fig:mechanisms}
+\end{figure}
+
+The numerical checks preserve adverse findings. The original $2\times 10^{-7}$ absolute reduction check fails for three origin scores across three arrays. A separately recorded analysis derives bounds from floating-point operations, reproduces all 5,760 stored score arrays bit for bit and checks 17,280 scalar reductions independently. Recomputing every comparison from probabilities in float64 changes none of the 104 primary or 12 secondary decisions. The largest primary mean-effect change is approximately $2.0\times 10^{-10}$. This supports numerical stability without retrospectively claiming the original tolerance passed.
+
+\subsection{Independent premise audit}
+A separate full audit covers all 200 premise-audit process/seed/path cases and 8,800 model variants, with three independent 400-draw model ensembles. It reproduces original score records exactly and independently verifies 1,008 additive and 84 ratio bootstrap quantities. Uniform-INT3 recalibrated event excess remains positive on both synthetic processes: 9.29 [7.34,11.88] on Synth-Gauss and 5.27 [3.25,7.50] on Synth-$t_4$, all in units of $10^{-4}$. This supports the motivation that marginal repair need not remove event error. It is not a new CER test, a fresh truth-ensemble audit or additional teacher training. The original truth cache is shared. The stronger joint-versus-single-channel specificity ratio still fails, so we do not claim quantization harms only joint events.

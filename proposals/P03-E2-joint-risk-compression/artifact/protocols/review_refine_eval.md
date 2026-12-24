@@ -1,0 +1,9 @@
+# Frozen refinement evaluation
+
+All 20 development jobs are complete and accuracy-feasible on validation; Electricity improves from zero to five feasible seeds. Evaluate three frozen candidates per dataset/seed: the selected minimum teacher-event-error refinement, the best feasible generic reconstruction candidate (event weight zero), and the best feasible event-aware candidate (weight ten). If a subgroup has no feasible member, retain its fallback and flag it. No test-based candidate choice is allowed.
+
+For this diagnostic, reuse the preceding eight synthetic paths per process and the two real test streams, at all original origins and all five training seeds. This is not a new untouched-path confirmation. Reuse hash-verified prior baseline probability archives and the identical S=1600 common-random-number stream (61000+path). Execute the new models from packed blobs, not latent training checkpoints. Check actual bytes, checkpoint/selection/blob hashes, target origins and event observations.
+
+Primary comparisons: selected refinement against the eleven original compressed baselines, prior Interaction@3, and the validation-selected generic reconstruction control: 13 x 4 = 52 Holm-corrected one-sided comparisons. Retain ordinary and fair Brier, MASE, marginal coverage deviation and bytes. Use 10,000 paired bootstrap replicates with the preceding seed-by-path or seed-by-48-origin-block scheme. The original four-baseline synthetic-plus-real criterion remains separately visible; superiority to generic reconstruction is not implied if that extra comparison fails. Also report event-only versus generic control under a separate four-comparison correction as a secondary mechanism ablation.
+
+Preserve all outcomes and the earlier original/interaction results. A favorable result here is exploratory reused-benchmark support; any independent synthetic confirmation would require new paths after this stage and cannot make the reused real streams untouched.

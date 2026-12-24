@@ -1,0 +1,36 @@
+% Fig3, full width (160 mm). fig3_data.py turns the recorded CSVs into data/fig3-*; no value is typed in here.
+\documentclass{standalone}
+\input{monetfig}
+\newcommand{\arm}[3]{\colorlet{col#1}{#2}\expandafter\def\csname lab#1\endcsname{#3}}
+\arm{Generic}{cLight}{Generic}
+\arm{TeacherEvent}{cPurple!75}{Teacher}
+\arm{ObservedEvent}{cGreen!60}{Observed}
+\arm{Mix25}{cOrange!35}{Mix .25}% one hue, darker with the weight on the observed event
+\arm{Mix50}{cOrange!70}{Mix .50}
+\arm{Mix75}{cOrange}{Mix .75}
+% \seg{left}{right}{row}{arm}: one labelled bar segment, white gap on its right
+\newcommand{\seg}[4]{%
+  \path[fill=col#4, draw=white, line width=1pt] (axis cs:#1,#3-.35) rectangle (axis cs:#2,#3+.35);
+  \path (axis cs:#1,#3) -- node {\csname lab#4\endcsname} (axis cs:#2,#3);}
+\begin{document}
+\begin{tikzpicture}
+\path (0,0) rectangle (\TEXT,43mm);% minimum size; anything that sticks out widens the page and fails build.sh
+\begin{axis}[monet, name=a, at={(21mm,10mm)}, width=62mm, height=27mm, xmin=0, xmax=5, ymin=-.5, ymax=3.5,
+  y dir=reverse, xtick={0,...,5}, xlabel={Selected fits (five per dataset)},
+  ytick={0,...,3}, yticklabels={Synth-Gauss,Synth-$t_4$,ETTh1,Electricity}, y axis line style={draw=none}, ytick style={draw=none}]
+  \input{data/fig3-bars}
+\end{axis}
+\begin{axis}[monet, name=b, at={(101mm,10mm)}, width=58.5mm, height=27mm, xmin=-.5, xmax=3.5, ymin=-10, ymax=6,
+  ytick={-10,-5,0,5}, ymajorgrids, xtick={0,...,3}, xticklabels={Synth-Gauss,Synth-$t_4$,ETTh1,Electricity}, xtick style={draw=none},
+  ylabel={Difference ($\times10^{-4}$)}]
+  \draw[line width=.7pt, dashed, draw=cGray] (axis cs:-.5,0) -- (axis cs:3.5,0);
+  \addplot[only marks, mark=*, mark size=1.7pt, mark options={fill=cBlue, draw=white, line width=.4pt}]
+    table[col sep=comma, x=x, y=y] {data/fig3-dots.csv};
+  \addplot[only marks, mark=-, mark size=8pt, mark options={line width=1.2pt, draw=black}]
+    table[col sep=comma, x=x, y=y] {data/fig3-means.csv};
+  \node[anchor=west, inner sep=1pt, text=cGray] at (axis cs:-.45,3.1) {below 0: mixture better};
+\end{axis}
+\panel{0,40mm}{a}{Target chosen for deployment}
+\panel{88mm,40mm}{b}{Mixture minus observed-only, fair Brier score}
+\end{tikzpicture}
+\end{document}

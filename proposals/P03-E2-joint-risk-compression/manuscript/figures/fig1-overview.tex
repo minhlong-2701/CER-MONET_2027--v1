@@ -1,0 +1,59 @@
+% Figure 1 (CER overview). Build (from this folder): pdflatex fig1-overview.tex
+% Drawn at the sn-jnl text width (455.24 pt = 16.0 cm); include with width=\textwidth (scale 1).
+% Black-and-white; pictograms: IBM Carbon (Apache-2.0). The event-target values (teacher .30,
+% observed 1, alpha .5 -> .65) are the Introduction's toy example, not measured results.
+\documentclass[10pt]{standalone}
+\input{../../../../shared/fig1-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,-.25) rectangle (16,5.42);
+
+% ================= 1  Development =================
+\sect{(0,4.95)}{16}{1}{Development \textnormal{\itshape(purged development data)}}
+\inode{tch}{(1.1,4.0)}{teacher}{Teacher}{}
+\inode{alloc}{(4.4,4.0)}{filter--variable}{Bit allocation}{}
+\inode{ref}{(7.7,4.0)}{machine--learning--01}{Event refinement}{}
+\inode{sel}{(11.0,4.0)}{review-checklist}{Select}{}
+\inode{frz}{(14.3,4.0)}{lock--01}{Freeze}{}
+\draw[flow] (tch) -- (alloc);
+\draw[flow] (alloc) -- (ref);
+\draw[flow] (ref) -- (sel);
+\draw[flow] (sel) -- (frz);
+
+% ================= inset: event target =================
+\node[head] at (0,2.5) {Event target \textnormal{\itshape(toy)}};
+\draw[hrule] (0,2.42) -- (4.75,2.42);
+\begin{scope}[shift={(.35,1.4)}, x=4.0cm]
+  \draw[black, line width=.5pt] (0,0) -- (1,0);
+  \foreach \t/\l in {0/0,.5/.5,1/1} {\draw[black, line width=.5pt] (\t,0) -- (\t,-.07);
+     \node[font=\tiny, text=black!60, below=1pt, inner sep=1pt] at (\t,-.05) {\l};}
+  \draw[black, fill=white, line width=.7pt] (.30,0) circle (2.2pt);
+  \node[font=\scriptsize, above=2.5pt, inner sep=1pt] at (.27,0) {teacher};
+  \fill[black] (1,0) circle (2.2pt);
+  \node[font=\scriptsize, inner sep=1pt, anchor=south east] at (1.04,.09) {observed};
+  \draw[black, fill=black] (.65,0) +(0,3.2pt) -- +(3.2pt,0) -- +(0,-3.2pt) -- +(-3.2pt,0) -- cycle;
+  \draw[black, line width=.6pt, -{Triangle[length=3pt,width=2.6pt]}] (.65,-.42) -- (.65,-.12);
+  \node[font=\scriptsize\bfseries, below=1pt, inner sep=1pt] at (.65,-.42) {mixed target};
+\end{scope}
+
+% ================= 2  Deployment =================
+\sect{(5.25,2.5)}{10.75}{2}{Deployment}
+\inode{cal}{(6.4,1.5)}{chart--evaluation}{Calibrate}{channel--horizon}
+\inode{pack}{(9.4,1.5)}{chip--circuit}{Packed student}{}
+\inode{edge}{(12.15,1.5)}{edge--computing}{Edge inference}{}
+\inode{risk}{(14.85,1.5)}{warning--01}{Joint-event risk}{}
+\draw[flow] (cal) -- (pack);
+\draw[flow] (pack) -- (edge);
+\draw[flow] (edge) -- (risk);
+
+% ================= data roles =================
+\begin{scope}[every node/.style={font=\scriptsize, inner sep=1pt}]
+  \fill[black!12] (0,-.2) rectangle (2.35,.12);    \node at (1.175,-.04) {map};
+  \fill[black!24] (2.45,-.2) rectangle (4.8,.12);  \node at (3.625,-.04) {train};
+  \fill[black!38] (4.9,-.2) rectangle (9.6,.12);   \node[text=white] at (7.25,-.04) {\bfseries validation};
+  \fill[black!12] (9.9,-.2) rectangle (12.7,.12);  \node at (11.3,-.04) {calibration};
+  \draw[black!55, line width=.5pt] (13.0,-.2) rectangle (16,.12); \node at (14.5,-.04) {test};
+\end{scope}
+\node[font=\tiny, text=black!45, anchor=south east, inner sep=0pt] at (16,.22) {Pictograms: IBM Carbon (Apache-2.0)};
+\end{tikzpicture}
+\end{document}

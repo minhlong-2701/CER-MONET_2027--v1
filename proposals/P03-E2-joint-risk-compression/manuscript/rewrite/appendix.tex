@@ -1,0 +1,84 @@
+\section{Data and development roles}\label{app:data}
+This appendix contains the supporting details required by the CER method, complete primary comparison family and numerical qualifications. The historical article and extensive earlier studies are preserved in the separate, unsubmitted \texttt{extras.tex}.
+
+Table~\ref{tab:data} gives retained chronological origin counts. All architectures use common eligible origins beginning after the maximum 168-step history, even though the deployed model uses 48 steps. Forecast targets have six steps. Calibration and selection halves are separated by a horizon gap. ETTh1 uses the standard benchmark borders, leaving later file rows outside the experiment. Electricity uses the recorded 16-client subset, seed 7, after excluding incomplete records and day-long zero runs.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Retained chronological origins and dimensions. Calibration and selection are separate halves of the validation interval.}\label{tab:data}
+\begin{tabular}{lrrrrr}\toprule
+Dataset & Channels & Train & Calibration & Selection & Test\\\midrule
+Synth-Gauss &12&8827&1491&1498&2995\\
+Synth-$t_4$ &12&8827&1491&1498&2995\\
+Electricity &16&17371&2163&2170&4411\\
+ETTh1 &7&8467&1431&1438&2875\\\bottomrule
+\end{tabular}\end{table}
+
+The synthetic process is $y_{t,j}=s_{t,j}+v_{t,j}$, with fixed channel levels, daily sinusoids and $v_{t+1}=.7v_t+B(c_t)f_t+.5\epsilon_t$. The observed regime follows an AR(1) process with coefficient .98 and innovation scale .2. Two-factor loadings vary with that regime. In Synth-$t_4$, a shared inverse-chi-square scale with four degrees of freedom induces tail dependence. Each original stream has 15,000 observations. Training/validation/test fractions are 60/20/20. The loading multiplier is $g(c)=.4+1.2/(1+e^{-2c})$. Base loading columns draw magnitudes uniformly from $[.5,.9]$ and $[.3,.6]$, with opposite signs for the latter across channel halves. Levels draw from $10+\mathcal U(0,2)$ and seasonal amplitudes from $\mathcal U(.5,1)$. In the heavy-tailed process the entire innovation has common factor $\sqrt{2/\chi^2_4}$. The generator fixes channel parameters and phases with seed 1234. Fresh-path studies retain the original scaler, thresholds and calibration histories.
+
+The model has two width 128 residual blocks and rank 8 covariance factors. Synth-$t_4$ uses raw context. The other models use context relative to its last value. All retain learned persistence/seasonal anchors. Weight decay is $10^{-5}$. The post-freeze architecture selection used the same broader study data before CER. Neither the later development split nor premise-audit timestamps certify that CER is an independently preregistered experiment.
+
+Within the selection interval, Table~\ref{tab:roles} gives CER's exact role indices and retained counts. The gaps ensure that a training target does not enter the next role. Evenly spaced subsampling caps each role as stated in the main text. All six fixed arms are development-MASE feasible in every dataset/seed:30 of 30 arm choices per dataset, with all five overall and five mixture-only choices feasible. This does not imply test noninferiority.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{CER role indices (inclusive) and retained counts, identical across the five seeds within each dataset.}\label{tab:roles}
+\begin{tabular}{lrrr}\toprule
+Dataset & Map & Train & Validate\\\midrule
+Both synthetic &10496--10863 (368)&10870--11238 (369)&11245--11993 (256)\\
+ETTh1 &10076--10428 (353)&10435--10788 (354)&10795--11513 (256)\\
+Electricity &19712--20247 (512)&20254--20790 (537)&20797--21881 (256)\\\bottomrule
+\end{tabular}\end{table}
+\FloatBarrier
+
+\section{Allocation definitions}\label{app:alloc}
+All reported allocation controls use our implementation on the retained Gaussian head. Layer costs include the same header, scales, biases and anchor terms as CER. Except for TQS greedy promotion and the interaction search, a multiple-choice knapsack selects one bit tier per layer. Costs round up to 16-byte units and the budget rounds down, so the dynamic program is exact for that conservative rounded problem, not necessarily for every byte-feasible allocation.
+
+HAWQ-MSE multiplies squared weight-quantization error by nonnegative Hessian trace divided by layer weight count. Its trace uses 32 Hutchinson probes of point-prediction MSE. Fisher-NLL substitutes the empirical Fisher trace from per-example joint Gaussian negative log-likelihood gradients on up to 256 selection examples. CovPres quantizes one layer at a time and measures mean squared Frobenius change in predicted correlation, then applies the recorded monotone sensitivity envelope across tiers.
+
+Our TQS-PTQ adaptation probes each layer with six-bit per-tensor quantization. Its sensitivity is $\gamma_\ell=H^{-1}\log(r_\ell+10^{-300})$, where $r_\ell$ divides mean squared change in the direct six-horizon mean by squared weight perturbation plus $10^{-12}$. It starts with two-bit layers and promotes active layers, in descending sensitivity order, to the highest affordable tier. Activity requires $\gamma_\ell>-50$. This is a direct-head adaptation, not an autoregressive rollout. The separate TQS-MCKP sensitivity control weights quantization error by $\exp(\operatorname{clip}(H\gamma_\ell,-700,50))$.
+
+Teacher-target allocation (JERA-T in archived tables) fits each perturbed model's marginal maps on the original calibration role and measures squared event-probability discrepancy from calibrated FP32, without observed event labels in that discrepancy. Map fitting still uses observations. The interaction-aware allocation searches complete configurations, starting from uniform INT3 and unit-byte knapsack solutions for JERA-T, the original observed-event allocator and KL preservation. It considers single-layer tier changes and paired bit transfers, with up to four hill-climbing steps. Search uses the first half of selection origins, capped at 128, and two independent 256-draw paired ensembles. The top eight configurations and initial candidates are reranked on up to 256 later origins with two 800-draw ensembles. A 2\% development-MASE guard precedes teacher-discrepancy ranking. All candidates receive exact byte checks. CER deduplicates uniform INT3, HAWQ-MSE, JERA-T and this interaction-aware result before weight refinement.
+
+\section{Objective identities}\label{app:proofs}
+The identities here are standard tools supporting the implementation, not new probability results. For strictly increasing coordinate maps, applying the transformed marginal CDF to a transformed variable yields the same uniform rank. Hence the copula is unchanged~\cite{nelsen2006introduction}. If empirical maps introduce ties, strict invariance needs qualification. The main paper does not infer joint calibration from marginal coverage. For Gaussian heads, standardizing each coordinate gives identical univariate normal marginals, permitting the premise audit's FP32-marginal/quantized-dependence hybrid.
+
+For the product objective, condition on fixed inputs, observations, teacher/student parameters and maps. The two random ensembles are independent, so
+\[
+\mathbb E[d_1d_2]=\mathbb E[d_1]\mathbb E[d_2].
+\] Each expectation is $\bar q-(1-\alpha)\bar t-\alpha y_e$. Correlation between the student and teacher inside one ensemble changes that ensemble's variance but not this factorization. Expanding the two squared losses gives the main text's weighted-loss identity. Under stop-gradient teacher values, the difference term is constant in student parameters, establishing gradient equality for this conditional objective. Standard distillation arguments motivate the bias tradeoff~\cite{hinton2015distilling,menon2021distillation,zhou2021softlabels}. No unbiasedness for the observed-label objective follows at intermediate weights. Soft events and empirical map refits remain separate approximations.
+
+For evaluation, write $K\sim\operatorname{Binomial}(M,p)$ and $\hat p=K/M$. Then
+\[
+\begin{aligned}
+\mathbb E(\hat p-y_e)^2&=(p-y_e)^2+p(1-p)/M,\\
+\mathbb E[\hat p(1-\hat p)]&=(M-1)p(1-p)/M.
+\end{aligned}
+\] Subtracting the specified term removes predictive-sampling bias conditional on the outcome. It does not remove outcome variability, training variability or calibration error. Fair and ordinary differences share the same predictions. Their agreement is an explicit decision requirement rather than two independent replications.
+
+\section{Complete primary comparisons}\label{app:allcomparisons}
+Tables~\ref{tab:allsynth_gauss}--\ref{tab:allelectricity} retain every one of the 104 planned comparisons. Differences are CER minus control, in units $10^{-4}$. Negative favors CER. Intervals are paired marginal 95\% bootstrap intervals. The Holm correction covers all 104 tests jointly, and a pass also requires ordinary-score direction agreement. Names prefixed ``Prior'' identify archived refinement stages, not additional current controls. The original required comparisons are duplicated here only to make the complete family interpretable. No failed contrast is removed from the submitted evidence.
+
+\input{rewrite/table-all-synth_gauss}
+\input{rewrite/table-all-synth_t4}
+\input{rewrite/table-all-etth1}
+\input{rewrite/table-all-electricity}
+
+\section{Fixed target descriptors}\label{app:fixed}
+Table~\ref{tab:fixed} gives all three intermediate-weight outputs, without additional significance tests. Each row is that arm's development-selected allocation/checkpoint averaged over retained seeds and paths. The main table's mixture-only choice is selected on development, not the lowest test row. The exact labels, thresholds, development guard and checkpoint opportunities remain unchanged across the matched controls.
+\input{rewrite/table-fixed}
+
+\section{Verification and precision}\label{app:verification}
+All 20 frozen selections pass role separation, source/input/checkpoint hashes and independent choice replay. Independent decoding reproduces all 414 candidate forwards bit for bit. Fifty expectation checks allow correlated teacher/student draws within each ensemble, and 50 independent gradient checks verify the weighted-loss identity and endpoints. The prior 207 endpoint/control training histories, selected blobs and RNG records replay exactly. Final evaluation retains 90 cases. All three rerun controls reproduce their archived prediction and quality arrays, with no changed historical result.
+
+The original statistics script stopped when a Synth-$t_4$ seed 1 path 3 Blend25 fair-score reduction differed by $2.0214\times10^{-7}$, exceeding its fixed $2\times10^{-7}$ tolerance. That script, failure log and failed criterion are preserved. Before inspecting the full revised inferential output, a separate recorded arithmetic protocol derives operation-based bounds using IEEE single-precision unit roundoff $u=2^{-24}$ and $\gamma_n=nu/(1-nu)$. It does not fit a tolerance to a desired scientific result.
+
+The independent verification covers 90 cases, 32 configurations and two score types:5,760 arrays, including 1,440 new arrays. Every stored-float32 reduction replays bit for bit, and all probabilities satisfy their 1,600-draw count grid. Three origin scores in three arrays exceed the old tolerance, one in a new array. Maximum discrepancy is $2.1369\times10^{-7}$. All satisfy the derived plugin/fair bounds $2.0266\times10^{-6}$/$2.0865\times10^{-6}$, with maximum error-to-bound ratio .1024. Independent scalar summation checks 17,280 quantities, with maximum discrepancy $3.33\times10^{-16}$.
+
+A separately named v2 aggregator retains original stored-float32 endpoints, bootstrap draws, correction families and scientific thresholds. The same analysis independently recomputes every endpoint from probabilities in float64. Across 104 primary and 12 secondary comparisons, all effect directions, adjusted $p$ values and success decisions remain unchanged. Maximum primary mean-effect and interval-endpoint changes are $2.004\times10^{-10}$ and $3.680\times10^{-10}$. Secondary maxima are $7.053\times10^{-11}$ and $1.413\times10^{-10}$. This establishes arithmetic stability for the retained comparisons while explicitly retaining the original failed check.
+
+\FloatBarrier
+\section{Full premise audit}\label{app:p2}
+The separate premise model-ensemble audit (archived as P2) covers all 20 fresh paths per synthetic process, five retained training seeds and 44 variants:200 cases and 8,800 variant evaluations. Three independent 400-draw model streams reproduce the original premise and its architecture/control sensitivities. Original score replay error is zero. An independent factorial score implementation differs by at most $2.78\times10^{-17}$. All 1,008 additive and 84 ratio bootstrap quantities match independently, as does the archived aggregate. No denominator interval crosses zero in the 84 ratio checks.
+
+For the deployed uniform-INT3 model, fair event-excess means range from $9.2903$ to $9.3407$ in units $10^{-4}$ on Synth-Gauss and from $5.2537$ to $5.2731$ on Synth-$t_4$ across the three model streams. These ranges are sampling-stream sensitivity, not confidence intervals. The original shared truth ensemble remains fixed. Truth-estimation noise cancels in expectation in paired differences, not necessarily in realized uncertainty. The audit does not create new training or calibration replications. Survival and dependence-premise conditions remain supported, including all 12 architecture specifications, while the stronger joint-versus-marginal specificity criterion remains unsupported.
+
+The original premise-audit protocol carries a verified RFC~3161 timestamp chain and message digest, including a rejected altered-message check. This verifies a timestamp assertion about that protocol. It does not certify execution chronology, revocation status or later CER studies. A local release candidate passes one-case isolated reproduction and exact original aggregation, not a full independent 200-case rerun. Public repository, licence and persistent identifier remain pending. The submitted evidence is sufficient to interpret the present method. Full history and certificate bookkeeping remain outside submission in \texttt{extras.tex}.

@@ -1,0 +1,12 @@
+{
+ "status": "FROZEN 2026-12-12 00:52 +07, after the validation (dev) stage on synth_gauss, synth_t4, etth1 and before any test-split evaluation",
+ "primary_budget_bits": 3,
+ "G1_premise": {"description": "G1a (survival): at uniform INT3, the event-Brier excess over recalibrated FP32 after per-channel recalibration has a 95% block-bootstrap CI above 0, |dMASE| <= 2% and mean per-coordinate 80%-coverage deviation <= 0.02, on BOTH synthetic streams. G1b (dependence): the dependence-only excess (FP32 marginals + quantised copula) has CI above 0 and is positive in >= 4/5 seeds for uniform INT3 or HAWQ-MSE@3, on BOTH synthetic streams. Stop rule: if G1a fails, marginal recalibration suffices in the tested regime; if only G1b fails, the surviving error is attributed to conditional-marginal rather than dependence error.",
+                "config": "U3", "dependence_configs": ["U3", "HAWQ-MSE@3"],
+                "datasets": ["synth_gauss", "synth_t4", "electricity", "etth1"],
+                "require_all": ["synth_gauss", "synth_t4"], "min_seeds": 4,
+                "max_abs_dmase_pct": 2.0, "max_covdev": 0.02},
+ "G2_allocator": {"description": "At the 3-bit budget JERA has lower test event Brier than EACH of HAWQ-MSE, Fisher-NLL, TQS-PTQ and CovPres with Holm-adjusted p < 0.05 (Holm over the six comparisons incl. uniform INT3 and KL-Pres), on at least one synthetic AND at least one real stream. Otherwise JERA is reported as a diagnostic, not an improvement.",
+                  "budget": 3, "baselines": ["HAWQ-MSE", "Fisher-NLL", "TQS-PTQ", "CovPres"], "alpha": 0.05,
+                  "synthetic": ["synth_gauss", "synth_t4"], "real": ["electricity", "etth1"]}
+}

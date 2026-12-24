@@ -1,0 +1,38 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\setlength{\LTcapwidth}{.8\linewidth}
+\begin{longtable}{{@{}lrrc@{}}}
+\caption{Electricity: every primary comparison, fair difference $\times10^4$, 95\% interval and full-family correction.}\label{tab:allelectricity}\\
+\toprule Control & Difference [95\% CI] & Holm $p$ & Pass\\\midrule\endfirsthead
+\caption[]{Electricity: every primary comparison, fair difference $\times10^4$, 95\% interval and full-family correction. (continued).}\\
+\toprule Control & Difference [95\% CI] & Holm $p$ & Pass\\\midrule\endhead
+\midrule\multicolumn{4}{r}{\textit{Continued on next page}}\\\endfoot
+\bottomrule\multicolumn{4}{@{}l@{}}{\tablefootnotefont Shaded \cmark: corrected pass; \xmark: not passed.}\\\endlastfoot
+U3 & +6.55 [-12.18, +23.66] & 1.0000 & \xmark\\
+HAWQ-MSE & -8.32 [-21.19, +3.07] & 1.0000 & \xmark\\
+Fisher-NLL & -1.36 [-23.21, +16.13] & 1.0000 & \xmark\\
+TQS-PTQ & -10.45 [-27.17, +4.46] & 1.0000 & \xmark\\
+CovPres & -40.25 [-93.59, +6.96] & 1.0000 & \xmark\\
+KL-Pres & +1.01 [-22.27, +21.13] & 1.0000 & \xmark\\
+HAWQ-NLL & +5.74 [-19.08, +27.37] & 1.0000 & \xmark\\
+\wintint HAWQ-MSE+G & -107.75 [-148.69, -73.51] & 0.0104 & \cmark\\
+TQS-MCKP & -6.27 [-22.46, +9.36] & 1.0000 & \xmark\\
+JERA & +8.61 [-9.47, +28.19] & 1.0000 & \xmark\\
+JERA-T & -8.78 [-19.79, +0.67] & 1.0000 & \xmark\\
+Interaction & -8.91 [-19.93, +0.85] & 1.0000 & \xmark\\
+\addlinespace[2pt]
+Prior refinement & -7.34 [-13.28, -2.92] & 0.2813 & \xmark\\
+Prior generic & -9.62 [-18.03, -3.48] & 0.3640 & \xmark\\
+Prior event & -5.46 [-13.38, +3.39] & 1.0000 & \xmark\\
+Prior cal. choice & -7.58 [-15.34, -1.95] & 0.6551 & \xmark\\
+Prior cal. generic & -6.30 [-12.50, -1.50] & 0.5774 & \xmark\\
+Prior cal. fixed & -9.64 [-16.59, -4.81] & 0.1470 & \xmark\\
+Prior cal. refit & -2.95 [-9.50, +4.00] & 1.0000 & \xmark\\
+Prior obs. generic & -3.45 [-8.57, +1.21] & 1.0000 & \xmark\\
+Prior obs. teacher & +0.33 [-6.92, +7.61] & 1.0000 & \xmark\\
+Prior obs. choice & +1.22 [-2.24, +6.01] & 1.0000 & \xmark\\
+Prior observed & -2.57 [-5.38, -0.44] & 0.7589 & \xmark\\
+\addlinespace[2pt]
+Generic & -3.45 [-8.57, +1.21] & 1.0000 & \xmark\\
+Teacher only & +0.33 [-6.92, +7.61] & 1.0000 & \xmark\\
+Observed only & -2.57 [-5.38, -0.44] & 0.7589 & \xmark\\
+\end{longtable}\endgroup

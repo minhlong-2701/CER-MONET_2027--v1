@@ -1,0 +1,77 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.95]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=16mm,top=9mm,bottom=8mm]{geometry}
+\usepackage{microtype,array,booktabs,tabularx,xcolor,enumitem,titlesec}
+\usepackage[hidelinks,pdftitle={CER re-test design},pdfauthor={Long and Huy}]{hyperref}
+\definecolor{ac}{HTML}{0B5C8A}
+\titleformat{\section}{\normalsize\bfseries\color{ac}}{}{0pt}{}\titlespacing*{\section}{0pt}{5pt}{1pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\pagestyle{empty}
+\setlist[itemize]{leftmargin=11pt,itemsep=1pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.05}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+{\Large\bfseries CER re-test design (review items E2-P1 and E2-P2)}\hfill Draft, 24 December 2026\par
+Long (lead) and Huy. For approval by 28 December 2026, before any new training.
+
+\section{Question}
+Does complete CER give better event probabilities than observed-only refinement when both get the same number of tries, on data this project has not used? In the current paper CER chose from 18 or 24 trained models per run and observed-only from 3 or 4, and CER passed on Synth-t4 only.
+
+\section{What stays fixed}
+This is the paper's current method. None of it is tuned again.
+\begin{itemize}
+\item \textbf{Model:} width 128, two blocks, covariance rank 8, 48-hour history, 6-hour forecast, same training settings.
+\item \textbf{Compression:} at most the bytes of the uniform 3-bit model. The same four rules (U3, HAWQ-MSE, JERA-T, Interaction) choose the bits again on each new training set.
+\item \textbf{Refinement:} 300 Adam steps, learning rate $10^{-4}$, batch 64, event weight 10, maps refitted every 50 steps.
+\item \textbf{Choosing a model:} lowest event error on validation data, with point error (MASE) at most 2\% worse than the full-size model. If no model meets that limit, we take the lowest event error and flag the run.
+\end{itemize}
+
+\section{New data}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l L L@{}}
+\toprule
+Dataset & \textbf{What is new} & \textbf{Runs}\\\midrule
+Synth-Gauss, Synth-t4 & Same simulated processes, new histories. Each run gets its own training, calibration and validation history (seeds 71000--71009 and 72000--72009). & 10 runs $\times$ 16 new test paths (seeds 81000--81015 and 82000--82015)\\
+Electricity & 16 clients drawn once at random (seed 2027) from the 273 usable clients the paper did not use. Same date splits. & 10 runs, one test period\\
+ETTh2 & A second transformer station from the makers of ETTh1. Same settings, split and event rules as ETTh1. & 10 runs, one test period\\\bottomrule
+\end{tabularx}\par
+The model seeds are 10--19 (the paper used 0--4). This is twice the paper's 5 runs and 8 test paths.
+
+\section{Equal tries}
+All methods start from the same trained model, bit settings, data and selection rule in each run.
+\begin{itemize}
+\item \textbf{Complete CER:} its six versions (generic, teacher-only, observed-only, and mixtures .25, .50, .75), one training each.
+\item \textbf{Observed-only and teacher-only:} six trainings each, which differ only in their random seed. The first uses the same seed as CER.
+\end{itemize}
+So each method chooses from the same number of models (18 or 24 if there are again 3 or 4 bit settings).
+
+\section{Score and tests}
+The score is the fair Brier score averaged over the 31 events, from 1,600 forecast samples (lower is better). We use the paper's bootstrap: 10,000 resamples over runs and test paths, or over runs and 48-hour blocks for real data. Tests are one-sided, with Holm correction inside each family.\par
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l L l@{}}
+\toprule
+Family & \textbf{Comparison} & \textbf{Tests}\\\midrule
+Main & Complete CER against observed-only & 4 (one per dataset)\\
+Second & Complete CER against teacher-only & 4\\
+Third & Complete CER against HAWQ-MSE, Fisher-NLL, TQS-PTQ and CovPres at the same size & 16\\\bottomrule
+\end{tabularx}\par
+CER \textbf{passes} a test if its fair Brier score is lower, the ordinary Brier score agrees, and the corrected $p<.05$. These families are separate from the paper's 104 and 12 tests, which do not change.
+
+\section{What we will write for each result (main family)}
+\begin{itemize}
+\item \textbf{Passes on at least one simulated and one real dataset:} the gain is confirmed for the datasets where it passed.
+\item \textbf{Passes on only one kind of data:} the claim is limited to that kind. \textbf{Passes nowhere:} we write that no gain was shown and remove the claim.
+\end{itemize}
+The claim against the four standard methods needs CER to beat all four on at least one simulated and one real dataset.
+
+\section{Rules}
+\begin{itemize}
+\item All chosen models are saved with checksums before any test score is computed. Final calibration maps are fitted after that.
+\item We report every dataset and run, with 95\% intervals, MASE, coverage and size, including losses. Nothing is added after seeing scores.
+\item A crashed job is repeated with the same seed and logged. A timing trial uses old ETTh1 data only.
+\end{itemize}
+
+\section{Limits and cost}
+Electricity and ETTh2 cover the same years as the old data, so they are new series but not a new time period. The compression rules and CER itself were developed on the old datasets. We estimate 35 hours running one job at a time, or about two nights with several jobs at once. This comes from the package's logs and has not been measured on our computer.
+
+\section{We need from our supervisor}
+(1) Approval of this design and its computing time. (2) Confirmation that ETTh2 and the other Electricity clients were never used in this project; the package shows no use of either.
+\end{document}

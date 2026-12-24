@@ -1,0 +1,37 @@
+% Shared TikZ style for Figure 1 of the three MONET papers.
+% Black-and-white, no boxes, bold arrows. Font: the paper's Computer Modern (pdflatex default).
+% Icons: IBM Carbon pictograms v12.89.0 (Apache-2.0), downloaded SVG -> PDF, see
+% shared/figure-assets/carbon/{LICENSE,SOURCE.txt}. Compile from <paper>/manuscript/figures/.
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\def\iconpath{../../../../shared/figure-assets/carbon/pdf}
+\newcommand{\ticon}[2][9.6mm]{\includegraphics[height=#1]{\iconpath/#2.pdf}}
+\tikzset{
+  every node/.style={text=black},
+  ico/.style={inner sep=0pt},
+  ttl/.style={font=\footnotesize\bfseries, align=center, inner sep=1pt},
+  note/.style={font=\scriptsize, text=black!68, align=center, inner sep=1pt},
+  head/.style={font=\footnotesize\bfseries, anchor=south west, inner sep=1pt},
+  hrule/.style={line width=.45pt, draw=black!45},
+  flow/.style={-{Triangle[length=6.5pt,width=6pt]}, line width=1.4pt, draw=black, shorten >=2pt, shorten <=2pt},
+  thin/.style={-{Triangle[length=5pt,width=4.6pt]}, line width=.9pt, draw=black, shorten >=2pt, shorten <=2pt},
+  pflow/.style={-{Triangle[length=5.5pt,width=5pt]}, line width=1.1pt, draw=black!70, dash pattern=on 3.5pt off 2.2pt},
+  lbl/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt, text=black!75},
+  stepc/.style={circle, draw=black, line width=.7pt, font=\scriptsize\bfseries, inner sep=0pt, minimum size=3.8mm},
+}
+% \inode{name}{(x,y)}{icon}{title}{note}: icon with a bold title and grey note underneath
+\newcommand{\inode}[5]{%
+  \node[ico] (#1) at #2 {\ticon{#3}};
+  \node[ttl, below=.9mm of #1] (#1t) {#4};
+  \node[note, below=-.2mm of #1t] (#1n) {#5};
+}
+% \section{(x,y)}{width}{number}{title}: numbered heading with a thin rule underneath, no box
+\newcommand{\sect}[4]{%
+  \node[stepc, anchor=south west] (s#3) at ($#1+(.04,0)$) {#3};
+  \node[head, right=1.2mm of s#3.east, anchor=west] {#4};
+  \draw[hrule] ($#1+(0,-.08)$) -- ++(#2,0);
+}
+\newcommand{\iconcredit}{\node[font=\tiny, text=black!45, anchor=south east, inner sep=0pt]
+  at (current bounding box.south east) {Pictograms: IBM Carbon (Apache-2.0)};}

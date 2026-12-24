@@ -1,0 +1,79 @@
+\section{Calibrated event refinement}\label{sec:method}
+\subsection{Joint model and representation}
+For a context $x$ containing $L$ observations of $N$ channels and known covariates, the teacher and student predict $d=NH$ future coordinates, with $H=6$. Both use the same low-rank Gaussian form, with factor matrix $F_\theta$ and positive variance vector $D_\theta$
+\[
+\begin{aligned}
+P_\theta(Y\mid x)&=\mathcal N(\mu_\theta,\Sigma_\theta),\\
+\Sigma_\theta&=F_\theta F_\theta^\top+\operatorname{diag}(D_\theta).
+\end{aligned}
+\]
+The mean adds a learned correction to persistence and seasonal-naive forecasts. The factor matrix models shared fluctuations across future coordinates, while the diagonal term supplies coordinate-specific variance. A channel-mixing multilayer perceptron (MLP) with two residual blocks feeds mean, factor and diagonal-variance heads. Eight weight matrices are quantized: the input matrix, four block matrices and three output heads. The retained architecture is fixed before refinement. Its configuration is given with the data protocol below.
+
+Each layer $\ell$ uses $b_\ell\in\{2,3,4,6,8\}$ bits, symmetric round-to-nearest codes and one 16-bit floating-point (FP16) scale per output row. Biases and anchor coefficients are FP16. For $o_\ell\times i_\ell$ matrices, the serialized length is
+\[
+B(b)=\sum_\ell\left[13+\left\lceil\frac{o_\ell i_\ell b_\ell}{8}\right\rceil
++2o_\ell(2+e_\ell)\right],
+\]
+The 13-byte overhead comprises a four-byte length prefix, one byte for the bit width and two four-byte matrix dimensions. Here $e_\ell=2$ for the mean head's anchor vectors and zero otherwise. The ceiling is the exact uniform three-bit integer (INT3) serialized size for that architecture. Candidate allocations are uniform INT3, HAWQ-MSE, teacher-target allocation and the retained interaction-aware allocation, deduplicated when identical. Their construction predates this study. CER does not search a new allocation grid after test evaluation.
+
+Training uses straight-through fake quantization~\cite{jacob2018quantization}: quantized weights are dequantized for 32-bit floating-point (FP32) operations, and activations remain FP32. The selected weights are actually bit-packed and independently decoded. Reported storage is this serialized weight representation, excluding calibration maps, inference buffers and temporary Monte Carlo samples. The storage ratio therefore measures weights rather than total device memory or runtime.
+
+\subsection{Calibration and joint events}
+For each flattened channel--horizon coordinate $j$, write $\sigma_j^2=\|F_{j\cdot}\|^2+D_j$ and fit quantiles of residuals $(y_j-\mu_j)/\sigma_j$ on the designated map data. For $n$ map-fitting origins, $\widehat Q_j$ uses NumPy linear empirical quantiles on 201 equally spaced levels from $.5/n$ to $1-.5/n$. The map $T_j(z)=\widehat Q_j(\Phi(z))$ interpolates linearly in the Gaussian cumulative probability $\Phi(z)$. Outside this grid it extrapolates linearly in $z$, with slopes fitted to the first or last ten score--quantile pairs and clipped to $[.2,5]$. Empirical ties can produce flat segments, so these maps are nondecreasing. A recalibrated sample is
+\[
+Y_j=\mu_j+\sigma_jT_j(Z_j),\quad
+Z=(F\epsilon_1+D^{1/2}\epsilon_2)/\sigma,
+\]
+where the independent standard Gaussian noises have dimensions equal to the factor rank and $d$. Point predictions use the recalibrated median. For 80\% intervals, the lower and upper residual quantile levels are
+\[
+u_{\rm lo}=\frac{\lfloor.1(n+1)\rfloor}{n},\quad
+u_{\rm hi}=\min\left\{1,\frac{\lceil.9(n+1)\rceil}{n}\right\}.
+\] These empirical intervals are evaluated by coverage, without a conditional-coverage guarantee.
+
+Thresholds use training data only. At each of six horizons, events are aggregate exceedances above the 90th, 95th and 99th percentiles, and at least $\lceil N/4\rceil$ or $\lceil N/2\rceil$ channels above their individual 90th percentiles. A peak aggregate above the 95th-percentile threshold anywhere in the horizon gives 31 events total. Aggregate weights are one for every synthetic and Electricity channel. ETTh1 uses weights $(1,0,1,0,1,0,0)$ in the order HUFL, HULL, MUFL, MULL, LUFL, LULL, OT, yielding a benchmark HUFL+MUFL+LUFL quantity. Aggregate, channel and peak exceedances use strict $>$, while counts use $\geq k$. All 31 events receive equal weight. We average events and origins within a path, then weight retained paths and seeds equally.
+
+For gradients, aggregate thresholds use logistic smoothing of width $0.1\|w\odot s\|_2$, floored at $10^{-5}$, where $s$ contains training channel standard deviations. Individual channel exceedances use widths $0.1s_j$ with the same floor. Their soft count passes through a logistic function centered at $k-.5$ with width .25. The peak uses the same aggregate smoothing after the horizon maximum. Selection and evaluation use exact event indicators, not these surrogates.
+
+\subsection{Targets and weight updates}
+Let $q_j$ and $t_j$ be student and frozen-teacher smoothed-event probabilities from ensemble $j$, and $y_e\in\{0,1\}$ the observed event. For $\alpha\in\{0,.25,.5,.75,1\}$, define
+\[
+\begin{aligned}
+d_j&=q_j-[(1-\alpha)t_j+\alpha y_e],\\
+\widehat L_{\mathrm{event}}&=\operatorname{mean}(d_1d_2).
+\end{aligned}
+\]
+The two ensembles are independent, with 32 samples each. Within each ensemble the teacher and student share Gaussian variates, reducing paired noise. Teacher probabilities are stop-gradient. At $\alpha=1$, the teacher need not be sampled. A separate Generic arm uses reconstruction alone.
+
+For teacher outputs $(\mu_T,F_T,D_T)$, reconstruction is the mean over examples and coordinates of
+\[
+\frac{\begin{gathered}(\mu_j-\mu_{T,j})^2+\|F_{j\cdot}-F_{T,j\cdot}\|^2\\
++(\sqrt{D_j}-\sqrt{D_{T,j}})^2\end{gathered}}{\|F_{T,j\cdot}\|^2+D_{T,j}}.
+\]
+This measures squared Gaussian reconstruction under shared noise, normalized by teacher marginal variance. It depends on the factor representation and is not a Gaussian divergence. CER minimizes this loss plus $10\widehat L_{\mathrm{event}}$ for event arms. Every arm receives 300 Adam steps, learning rate $10^{-4}$, batch 64, gradient clipping at one and matched minibatch sequences. The teacher map stays fixed. Student event maps refit every 50 steps on map-role data and stay fixed between refits. Gradients do not differentiate the empirical fitting procedure. Thus the conditional objective calculation below is not a theorem about the whole alternating optimization.
+
+\subsection{Selection and deployment}
+The existing selection interval is divided chronologically into map, training and validation roles with proportions one quarter, one quarter and one half. A six-step forecast gap purges crossing targets. At most 512, 1,024 and 256 evenly spaced origins are retained for the respective roles. The refinement command excludes final-calibration and test examples. Earlier architecture and allocation choices used the broader study data, so the inferential scope remains conditional on that reuse.
+
+Each arm is scored at step 0 and every 50 steps. A fresh map fitted on map-role data is used for each checkpoint's exact-indicator observed-event score, estimated by two independent 400-sample ensembles. Only checkpoints with at most 2\% development mean absolute scaled error (MASE) degradation against the same teacher are feasible. The lowest-score feasible checkpoint/arm/allocation wins. If none is feasible, the minimum-score fallback is retained and marked. All 20 overall choices in this study are feasible. For independent exact-event estimates $\hat p_1,\hat p_2$, the selection score is the mean of $(\hat p_1-y_e)(\hat p_2-y_e)$ over validation origins and events. Feasible ties favor the earlier step, then the lexical candidate name. The three-mixture family has more search opportunities than either fixed endpoint, which is a limitation of causal attribution.
+
+\begin{algorithm}[t]
+\caption{CER development and deployment}\label{alg:cer}
+\footnotesize
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\begin{algorithmic}[1]
+\Require fixed teacher, byte ceiling, deduplicated allocations $\mathcal B$
+\Ensure one packed student with final calibration maps
+\State \textbf{split} selection data into purged map/train/validation roles
+\State \textbf{fit} the teacher map on map-role examples
+\For{allocation $b\in\mathcal B$ and each of the six arms}
+\State \textbf{refine} weights; refit student maps every 50 steps
+\State \textbf{score} checkpoints $s\in\{0,50,\dots,300\}$ \Comment{MASE guard}
+\EndFor
+\State $(b^\star,a^\star,s^\star)\gets$ best feasible allocation/arm/checkpoint
+\State \textbf{verify} packed forwards; \textbf{freeze} every selection
+\State \textbf{fit} final calibration; \textbf{deploy} packed student $(b^\star,a^\star,s^\star)$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:cer} makes the two stages explicit: development compares feasible candidates, then deployment uses only the frozen winner and its final maps. After all 20 selections and independent checks freeze, final maps are fitted on the original calibration split. The deployed predictor samples only the selected student. Refinement costs scale with the number of unique allocations, six arms, 300 steps and the two training ensembles. These offline costs are real and are not charged as deployment speed gains. The artifact retains every candidate, endpoint replay and failed comparison.

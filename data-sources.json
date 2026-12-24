@@ -1,0 +1,18 @@
+[
+  {
+    "file": "shared/data/ETTh1/ETTh1.csv",
+    "bytes": 2589657,
+    "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+    "source": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv",
+    "citation": "Zhou et al., Informer, AAAI 2021",
+    "terms": "CC BY-ND 4.0; unmodified source CSV."
+  },
+  {
+    "file": "shared/data/electricity/electricityloaddiagrams20112014.zip",
+    "bytes": 261335609,
+    "sha256": "f6c4d0e0df12ecdb9ea008dd6eef3518adb52c559d04a9bac2e1b81dcfc8d4e1",
+    "source": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+    "citation": "Artur Trindade, 2015, DOI 10.24432/C58C86",
+    "terms": "CC BY 4.0; unmodified source archive."
+  }
+]

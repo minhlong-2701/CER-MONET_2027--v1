@@ -1,0 +1,45 @@
+% Shared preamble of every MONET figure. Each figure is its own standalone file: \input this, then draw.
+% Sizes are explicit, \lab (8 pt) and \labb (8 pt bold): inside sn-jnl, \footnotesize is 7 pt and \scriptsize is 9 pt,
+% so the size commands mean something different in the paper and in a standalone file.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+% Lettering is Helvetica, as the MONET guidelines suggest; build.sh --serif gives the paper's Computer Modern.
+\ifdefined\figserif
+  \usepackage{lmodern}
+\else
+  \usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}\usepackage{sansmath}\AtBeginDocument{\sansmath}
+\fi
+\newcommand{\lab}{\fontsize{8}{9.5}\selectfont}
+\newcommand{\labb}{\fontsize{8}{9.5}\bfseries\selectfont}
+\newlength{\COL}\setlength{\COL}{76mm}%   one column of sn-jnl iicol  (measured: 216.24 pt)
+\newlength{\TEXT}\setlength{\TEXT}{160mm}% full text width             (measured: 455.24 pt)
+\usepackage{pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+% Okabe-Ito, same meaning in every figure of the paper (shared/VISUAL_STYLE.md).
+\definecolor{cBlue}{HTML}{0072B2}%   proposed method; the only palette colour that also passes 4.5:1 as text
+\definecolor{cVermil}{HTML}{D55E00}% risk, events
+\definecolor{cGreen}{HTML}{009E73}%  observed-only
+\definecolor{cOrange}{HTML}{E69F00}% selected, mixture
+\definecolor{cPurple}{HTML}{CC79A7}% teacher
+\definecolor{cGray}{HTML}{6E6E6E}%   baselines, notes
+\definecolor{cLight}{HTML}{D9D9D9}%  grid, neutral fill
+\tikzset{
+  every node/.append style={font=\lab},
+  flow/.style={-{Stealth[length=5pt,width=4.2pt]}, line width=.9pt, draw=black!75, shorten >=2pt, shorten <=2pt},
+  block/.style={draw=black!55, line width=.5pt, fill=white, rounded corners=1pt, align=center, inner sep=3pt},
+  ours/.style={block, draw=cBlue, fill=cBlue!8, line width=.8pt},
+  strut/.style={text height=1.6ex, text depth=.4ex},% equal baselines across a row of labels
+}
+\pgfplotsset{
+  monet/.style={
+    scale only axis, axis line style={line width=.5pt, draw=black!80}, axis lines=left, axis line shift=0pt,
+    x axis line style={-}, y axis line style={-},
+    tick style={line width=.5pt, draw=black!80}, tick align=outside, major tick length=2pt,
+    grid style={line width=.4pt, draw=cLight}, axis on top=false,
+    label style={font=\lab}, tick label style={font=\lab}, xticklabel style={strut}, title style={font=\lab},
+    ylabel near ticks, xlabel near ticks,
+  },
+}
+% \panel{node or coordinate}{a}{title}: bold lowercase part label, as MONET asks, then a short title
+\newcommand{\panel}[3]{\node[anchor=base west, inner sep=0pt] at (#1) {\lab\textbf{(#2)}\enspace #3};}

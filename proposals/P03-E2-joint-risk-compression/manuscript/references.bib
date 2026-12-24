@@ -1,0 +1,967 @@
+% references.bib -- verified bibliography (see ../others/citation-verification.md)
+% Every entry was checked against Crossref/DOI, arXiv, PMLR, NeurIPS/MLSys
+% proceedings, OpenReview, or publisher/catalogue records. Fields that
+% could not be verified (e.g. some page ranges) are omitted on purpose.
+
+%% ===================== Quantisation / mixed precision =====================
+
+@inproceedings{dong2019hawq,
+  author    = {Dong, Zhen and Yao, Zhewei and Gholami, Amir and Mahoney, Michael and Keutzer, Kurt},
+  title     = {{HAWQ}: {H}essian {AW}are Quantization of Neural Networks With Mixed-Precision},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {293--302},
+  year      = {2019},
+  doi       = {10.1109/ICCV.2019.00038}
+}
+
+@inproceedings{dong2020hawqv2,
+  author    = {Dong, Zhen and Yao, Zhewei and Arfeen, Daiyaan and Gholami, Amir and Mahoney, Michael and Keutzer, Kurt},
+  title     = {{HAWQ-V2}: {H}essian Aware trace-Weighted Quantization of Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {33},
+  pages     = {18518--18529},
+  year      = {2020}
+}
+
+@inproceedings{yao2021hawqv3,
+  author    = {Yao, Zhewei and Dong, Zhen and Zheng, Zhangcheng and Gholami, Amir and Yu, Jiali and Tan, Eric and Wang, Leyuan and Huang, Qijing and Wang, Yida and Mahoney, Michael and Keutzer, Kurt},
+  title     = {{HAWQ-V3}: Dyadic Neural Network Quantization},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {11875--11886},
+  year      = {2021}
+}
+
+@inproceedings{wang2019haq,
+  author    = {Wang, Kuan and Liu, Zhijian and Lin, Yujun and Lin, Ji and Han, Song},
+  title     = {{HAQ}: Hardware-Aware Automated Quantization With Mixed Precision},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {8604--8612},
+  year      = {2019},
+  doi       = {10.1109/CVPR.2019.00881}
+}
+
+@inproceedings{frantar2023gptq,
+  author    = {Frantar, Elias and Ashkboos, Saleh and Hoefler, Torsten and Alistarh, Dan},
+  title     = {{GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{nagel2020adaround,
+  author    = {Nagel, Markus and Amjad, Rana Ali and van Baalen, Mart and Louizos, Christos and Blankevoort, Tijmen},
+  title     = {Up or Down? {A}daptive Rounding for Post-Training Quantization},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {119},
+  pages     = {7197--7206},
+  year      = {2020}
+}
+
+@inproceedings{li2021brecq,
+  author    = {Li, Yuhang and Gong, Ruihao and Tan, Xu and Yang, Yang and Hu, Peng and Zhang, Qi and Yu, Fengwei and Wang, Wei and Gu, Shi},
+  title     = {{BRECQ}: Pushing the Limit of Post-Training Quantization by Block Reconstruction},
+  booktitle = {9th International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+
+@inproceedings{jacob2018quantization,
+  author    = {Jacob, Benoit and Kligys, Skirmantas and Chen, Bo and Zhu, Menglong and Tang, Matthew and Howard, Andrew and Adam, Hartwig and Kalenichenko, Dmitry},
+  title     = {Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {2704--2713},
+  year      = {2018},
+  doi       = {10.1109/CVPR.2018.00286}
+}
+
+@article{krishnamoorthi2018quantizing,
+  author    = {Krishnamoorthi, Raghuraman},
+  title     = {Quantizing deep convolutional networks for efficient inference: A whitepaper},
+  journal   = {arXiv preprint arXiv:1806.08342},
+  year      = {2018}
+}
+
+@article{nagel2021white,
+  author    = {Nagel, Markus and Fournarakis, Marios and Amjad, Rana Ali and Bondarenko, Yelysei and van Baalen, Mart and Blankevoort, Tijmen},
+  title     = {A White Paper on Neural Network Quantization},
+  journal   = {arXiv preprint arXiv:2106.08295},
+  year      = {2021}
+}
+
+@incollection{gholami2021survey,
+  author    = {Gholami, Amir and Kim, Sehoon and Dong, Zhen and Yao, Zhewei and Mahoney, Michael W. and Keutzer, Kurt},
+  title     = {A Survey of Quantization Methods for Efficient Neural Network Inference},
+  booktitle = {Low-Power Computer Vision},
+  editor    = {Thiruvathukal, George K. and Lu, Yung-Hsiang and Kim, Jaeyoun and Chen, Yiran and Chen, Bo},
+  publisher = {Chapman and Hall/CRC},
+  address   = {Boca Raton, FL},
+  pages     = {291--326},
+  year      = {2022},
+  doi       = {10.1201/9781003162810-13}
+}
+
+@inproceedings{lin2024awq,
+  author    = {Lin, Ji and Tang, Jiaming and Tang, Haotian and Yang, Shang and Chen, Wei-Ming and Wang, Wei-Chen and Xiao, Guangxuan and Dang, Xingyu and Gan, Chuang and Han, Song},
+  title     = {{AWQ}: Activation-aware Weight Quantization for On-Device {LLM} Compression and Acceleration},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  volume    = {6},
+  pages     = {87--100},
+  year      = {2024}
+}
+
+@inproceedings{chen2021mixed,
+  author    = {Chen, Weihan and Wang, Peisong and Cheng, Jian},
+  title     = {Towards Mixed-Precision Quantization of Neural Networks via Constrained Optimization},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {5350--5359},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.00530}
+}
+
+@inproceedings{lecun1990obd,
+  author    = {LeCun, Yann and Denker, John and Solla, Sara},
+  title     = {Optimal Brain Damage},
+  booktitle = {Advances in Neural Information Processing Systems},
+  editor    = {Touretzky, D.},
+  volume    = {2},
+  year      = {1989}
+}
+
+@inproceedings{hassibi1993obs,
+  author    = {Hassibi, Babak and Stork, David},
+  title     = {Second order derivatives for network pruning: {O}ptimal {B}rain {S}urgeon},
+  booktitle = {Advances in Neural Information Processing Systems},
+  editor    = {Hanson, S. and Cowan, J. and Giles, C.},
+  volume    = {5},
+  year      = {1992}
+}
+
+@article{pavlova2026tqs,
+  author    = {Pavlova, Mariya and Zhu, Harrison Bo Hua and Vitanova, Lidia and Semenova, Elizaveta and Li, Yingzhen},
+  title     = {Quantizing Time-Series Models As Dynamical Systems: Trajectory-Based Quantization Sensitivity Score},
+  journal   = {arXiv preprint arXiv:2606.13300},
+  note      = {Preprint; ICML 2026 Workshop on Forecasting as a New Frontier of Intelligence},
+  year      = {2026}
+}
+
+@inproceedings{kunstner2019limitations,
+  author    = {Kunstner, Frederik and Balles, Lukas and Hennig, Philipp},
+  title     = {Limitations of the empirical {F}isher approximation for natural gradient descent},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019}
+}
+
+@article{hutchinson1989stochastic,
+  author    = {Hutchinson, M. F.},
+  title     = {A Stochastic Estimator of the Trace of the Influence Matrix for {L}aplacian Smoothing Splines},
+  journal   = {Communications in Statistics -- Simulation and Computation},
+  volume    = {18},
+  number    = {3},
+  pages     = {1059--1076},
+  year      = {1989},
+  doi       = {10.1080/03610918908812806}
+}
+
+@article{avron2011randomized,
+  author    = {Avron, Haim and Toledo, Sivan},
+  title     = {Randomized algorithms for estimating the trace of an implicit symmetric positive semi-definite matrix},
+  journal   = {Journal of the ACM},
+  volume    = {58},
+  number    = {2},
+  pages     = {1--34},
+  year      = {2011},
+  doi       = {10.1145/1944345.1944349}
+}
+
+@article{pichler2026edge,
+  author    = {Pichler, Marco and Podest, Patrick and Klambauer, G{\"u}nter and Hochreiter, Sepp},
+  title     = {Time Series Foundation Models on the Edge},
+  journal   = {arXiv preprint arXiv:2611.30404},
+  note      = {Preprint; NeurIPS 2026 Workshop TS-LIMITS},
+  year      = {2026}
+}
+
+%% ---- Added: quantisation vs. calibration/uncertainty; quantised forecasters ----
+
+@inproceedings{ferianc2021effects,
+  author    = {Ferianc, Martin and Maji, Partha and Mattina, Matthew and Rodrigues, Miguel},
+  title     = {On the effects of quantisation on model uncertainty in {B}ayesian neural networks},
+  booktitle = {Proceedings of the Thirty-Seventh Conference on Uncertainty in Artificial Intelligence (UAI)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {161},
+  pages     = {929--938},
+  year      = {2021}
+}
+
+@article{xia2021underexplored,
+  author    = {Xia, Guoxuan and Ha, Sangwon and Azevedo, Tiago and Maji, Partha},
+  title     = {An Underexplored Dilemma between Confidence and Calibration in Quantized Neural Networks},
+  journal   = {arXiv preprint arXiv:2111.08163},
+  note      = {I (Still) Can't Believe It's Not Better Workshop at NeurIPS 2021},
+  year      = {2021}
+}
+
+@article{ye2026calibration,
+  author    = {Ye, Junyi and Wanjiku, Ivy Gateri},
+  title     = {Calibration Bets on the Past: Post-Training Quantization for Financial Time-Series Forecasting},
+  journal   = {arXiv preprint arXiv:2608.12259},
+  note      = {Preprint},
+  year      = {2026}
+}
+
+@inproceedings{ling2023ondevice,
+  author    = {Ling, Tianheng and Schiele, Gregor},
+  title     = {On-Device {AI}: Quantization-Aware Training of Transformers in Time-Series},
+  booktitle = {2023 IEEE International Conference on Pervasive Computing and Communications Workshops and other Affiliated Events (PerCom Workshops)},
+  pages     = {235--236},
+  year      = {2023},
+  doi       = {10.1109/PerComWorkshops56833.2023.10150339}
+}
+
+%% ===================== Probabilistic multivariate forecasting =====================
+
+@inproceedings{salinas2019gpvar,
+  author    = {Salinas, David and Bohlke-Schneider, Michael and Callot, Laurent and Medico, Roberto and Gasthaus, Jan},
+  title     = {High-dimensional multivariate forecasting with low-rank {G}aussian Copula Processes},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019}
+}
+
+@article{salinas2020deepar,
+  author    = {Salinas, David and Flunkert, Valentin and Gasthaus, Jan and Januschowski, Tim},
+  title     = {{DeepAR}: Probabilistic forecasting with autoregressive recurrent networks},
+  journal   = {International Journal of Forecasting},
+  volume    = {36},
+  number    = {3},
+  pages     = {1181--1191},
+  year      = {2020},
+  doi       = {10.1016/j.ijforecast.2019.07.001}
+}
+
+@inproceedings{rasul2021timegrad,
+  author    = {Rasul, Kashif and Seward, Calvin and Schuster, Ingmar and Vollgraf, Roland},
+  title     = {Autoregressive Denoising Diffusion Models for Multivariate Probabilistic Time Series Forecasting},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {8857--8868},
+  year      = {2021}
+}
+
+@inproceedings{rasul2021flows,
+  author    = {Rasul, Kashif and Sheikh, Abdul-Saboor and Schuster, Ingmar and Bergmann, Urs and Vollgraf, Roland},
+  title     = {Multivariate Probabilistic Time Series Forecasting via Conditioned Normalizing Flows},
+  booktitle = {9th International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+
+@inproceedings{drouin2022tactis,
+  author    = {Drouin, Alexandre and Marcotte, {\'E}tienne and Chapados, Nicolas},
+  title     = {{TACTiS}: Transformer-Attentional Copulas for Time Series},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {5447--5493},
+  year      = {2022}
+}
+
+@inproceedings{tashiro2021csdi,
+  author    = {Tashiro, Yusuke and Song, Jiaming and Song, Yang and Ermon, Stefano},
+  title     = {{CSDI}: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {34},
+  pages     = {24804--24816},
+  year      = {2021}
+}
+
+@article{zeng2023dlinear,
+  author    = {Zeng, Ailing and Chen, Muxi and Zhang, Lei and Xu, Qiang},
+  title     = {Are Transformers Effective for Time Series Forecasting?},
+  journal   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {37},
+  number    = {9},
+  pages     = {11121--11128},
+  year      = {2023},
+  doi       = {10.1609/aaai.v37i9.26317}
+}
+
+@inproceedings{nie2023patchtst,
+  author    = {Nie, Yuqi and Nguyen, Nam H. and Sinthong, Phanwadee and Kalagnanam, Jayant},
+  title     = {A Time Series is Worth 64 Words: Long-term Forecasting with Transformers},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@article{das2023tide,
+  author    = {Das, Abhimanyu and Kong, Weihao and Leach, Andrew and Mathur, Shaan K. and Sen, Rajat and Yu, Rose},
+  title     = {Long-term Forecasting with {TiDE}: Time-series Dense Encoder},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2023}
+}
+
+@article{chen2023tsmixer,
+  author    = {Chen, Si-An and Li, Chun-Liang and Ar{\i}k, Sercan {\"O}. and Yoder, Nathanael C. and Pfister, Tomas},
+  title     = {{TSMixer}: An All-{MLP} Architecture for Time Series Forecasting},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2023}
+}
+
+@article{ansari2024chronos,
+  author    = {Ansari, Abdul Fatir and Stella, Lorenzo and T{\"u}rkmen, Ali Caner and Zhang, Xiyuan and Mercado, Pedro and Shen, Huibin and Shchur, Oleksandr and Rangapuram, Syama Sundar and Pineda Arango, Sebastian and Kapoor, Shubham and Zschiegner, Jasper and Maddix, Danielle C. and Wang, Hao and Mahoney, Michael W. and Torkkola, Kari and Wilson, Andrew Gordon and Bohlke-Schneider, Michael and Wang, Bernie},
+  title     = {Chronos: Learning the Language of Time Series},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2024}
+}
+
+@inproceedings{das2024timesfm,
+  author    = {Das, Abhimanyu and Kong, Weihao and Sen, Rajat and Zhou, Yichen},
+  title     = {A decoder-only foundation model for time-series forecasting},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {10148--10167},
+  year      = {2024}
+}
+
+@article{zhou2021informer,
+  author    = {Zhou, Haoyi and Zhang, Shanghang and Peng, Jieqi and Zhang, Shuai and Li, Jianxin and Xiong, Hui and Zhang, Wancai},
+  title     = {Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting},
+  journal   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {35},
+  number    = {12},
+  pages     = {11106--11115},
+  year      = {2021},
+  doi       = {10.1609/aaai.v35i12.17325}
+}
+
+@misc{trindade2015electricity,
+  author       = {Trindade, Artur},
+  title        = {{ElectricityLoadDiagrams20112014}},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2015},
+  doi          = {10.24432/C58C86}
+}
+
+@article{hong2016probabilistic,
+  author    = {Hong, Tao and Fan, Shu},
+  title     = {Probabilistic electric load forecasting: A tutorial review},
+  journal   = {International Journal of Forecasting},
+  volume    = {32},
+  number    = {3},
+  pages     = {914--938},
+  year      = {2016},
+  doi       = {10.1016/j.ijforecast.2015.11.011}
+}
+
+@article{haben2021review,
+  author    = {Haben, Stephen and Arora, Siddharth and Giasemidis, Georgios and Voss, Marcus and Vukadinovi{\'c} Greetham, Danica},
+  title     = {Review of low voltage load forecasting: Methods, applications, and recommendations},
+  journal   = {Applied Energy},
+  volume    = {304},
+  pages     = {117798},
+  year      = {2021},
+  doi       = {10.1016/j.apenergy.2021.117798}
+}
+
+%% ===================== Scoring / evaluation =====================
+
+@article{gneiting2007strictly,
+  author    = {Gneiting, Tilmann and Raftery, Adrian E.},
+  title     = {Strictly Proper Scoring Rules, Prediction, and Estimation},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {102},
+  number    = {477},
+  pages     = {359--378},
+  year      = {2007},
+  doi       = {10.1198/016214506000001437}
+}
+
+@article{gneiting2008assessing,
+  author    = {Gneiting, Tilmann and Stanberry, Larissa I. and Grimit, Eric P. and Held, Leonhard and Johnson, Nicholas A.},
+  title     = {Assessing probabilistic forecasts of multivariate quantities, with an application to ensemble predictions of surface winds},
+  journal   = {TEST},
+  volume    = {17},
+  number    = {2},
+  pages     = {211--235},
+  year      = {2008},
+  doi       = {10.1007/s11749-008-0114-x}
+}
+
+@article{scheuerer2015variogram,
+  author    = {Scheuerer, Michael and Hamill, Thomas M.},
+  title     = {Variogram-Based Proper Scoring Rules for Probabilistic Forecasts of Multivariate Quantities},
+  journal   = {Monthly Weather Review},
+  volume    = {143},
+  number    = {4},
+  pages     = {1321--1334},
+  year      = {2015},
+  doi       = {10.1175/MWR-D-14-00269.1}
+}
+
+@article{brier1950verification,
+  author    = {Brier, Glenn W.},
+  title     = {Verification of forecasts expressed in terms of probability},
+  journal   = {Monthly Weather Review},
+  volume    = {78},
+  number    = {1},
+  pages     = {1--3},
+  year      = {1950},
+  doi       = {10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}
+}
+
+@article{brocker2007reliability,
+  author    = {Br{\"o}cker, Jochen and Smith, Leonard A.},
+  title     = {Increasing the Reliability of Reliability Diagrams},
+  journal   = {Weather and Forecasting},
+  volume    = {22},
+  number    = {3},
+  pages     = {651--661},
+  year      = {2007},
+  doi       = {10.1175/WAF993.1}
+}
+
+@article{hyndman2006another,
+  author    = {Hyndman, Rob J. and Koehler, Anne B.},
+  title     = {Another look at measures of forecast accuracy},
+  journal   = {International Journal of Forecasting},
+  volume    = {22},
+  number    = {4},
+  pages     = {679--688},
+  year      = {2006},
+  doi       = {10.1016/j.ijforecast.2006.03.001}
+}
+
+@article{kupiec1995techniques,
+  author    = {Kupiec, Paul H.},
+  title     = {Techniques for Verifying the Accuracy of Risk Measurement Models},
+  journal   = {The Journal of Derivatives},
+  volume    = {3},
+  number    = {2},
+  pages     = {73--84},
+  year      = {1995},
+  doi       = {10.3905/jod.1995.407942}
+}
+
+@article{kunsch1989jackknife,
+  author    = {K{\"u}nsch, Hans R.},
+  title     = {The Jackknife and the Bootstrap for General Stationary Observations},
+  journal   = {The Annals of Statistics},
+  volume    = {17},
+  number    = {3},
+  pages     = {1217--1241},
+  year      = {1989},
+  doi       = {10.1214/aos/1176347265}
+}
+
+@article{holm1979simple,
+  author    = {Holm, Sture},
+  title     = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal   = {Scandinavian Journal of Statistics},
+  volume    = {6},
+  number    = {2},
+  pages     = {65--70},
+  year      = {1979}
+}
+
+%% ===================== Recalibration / conformal / copulas =====================
+
+@inproceedings{kuleshov2018accurate,
+  author    = {Kuleshov, Volodymyr and Fenner, Nathan and Ermon, Stefano},
+  title     = {Accurate Uncertainties for Deep Learning Using Calibrated Regression},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {80},
+  pages     = {2796--2804},
+  year      = {2018}
+}
+
+@book{vovk2005algorithmic,
+  author    = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
+  title     = {Algorithmic Learning in a Random World},
+  publisher = {Springer},
+  address   = {New York, NY},
+  year      = {2005},
+  doi       = {10.1007/b106715}
+}
+
+@inproceedings{romano2019cqr,
+  author    = {Romano, Yaniv and Patterson, Evan and Cand{\`e}s, Emmanuel},
+  title     = {Conformalized Quantile Regression},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019}
+}
+
+@article{angelopoulos2023gentle,
+  author    = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  title     = {Conformal Prediction: A Gentle Introduction},
+  journal   = {Foundations and Trends in Machine Learning},
+  volume    = {16},
+  number    = {4},
+  pages     = {494--591},
+  year      = {2023},
+  doi       = {10.1561/2200000101}
+}
+
+@inproceedings{stankeviciute2021conformal,
+  author    = {Stankeviciute, Kamile and Alaa, Ahmed M. and van der Schaar, Mihaela},
+  title     = {Conformal Time-series Forecasting},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {34},
+  pages     = {6216--6228},
+  year      = {2021}
+}
+
+@article{messoudi2021copula,
+  author    = {Messoudi, Soundouss and Destercke, S{\'e}bastien and Rousseau, Sylvain},
+  title     = {Copula-based conformal prediction for multi-target regression},
+  journal   = {Pattern Recognition},
+  volume    = {120},
+  pages     = {108101},
+  year      = {2021},
+  doi       = {10.1016/j.patcog.2021.108101}
+}
+
+@inproceedings{sun2024copula,
+  author    = {Sun, Sophia Huiwen and Yu, Rose},
+  title     = {Copula Conformal Prediction for Multi-step Time Series Prediction},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+
+@inproceedings{gibbs2021adaptive,
+  author    = {Gibbs, Isaac and Cand{\`e}s, Emmanuel},
+  title     = {Adaptive Conformal Inference Under Distribution Shift},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {34},
+  pages     = {1660--1672},
+  year      = {2021}
+}
+
+@article{sklar1959,
+  author    = {Sklar, Abe},
+  title     = {Fonctions de r{\'e}partition {\`a} $n$ dimensions et leurs marges},
+  journal   = {Publications de l'Institut de Statistique de l'Universit{\'e} de Paris},
+  volume    = {8},
+  pages     = {229--231},
+  year      = {1959}
+}
+
+@book{nelsen2006introduction,
+  author    = {Nelsen, Roger B.},
+  title     = {An Introduction to Copulas},
+  edition   = {2nd},
+  series    = {Springer Series in Statistics},
+  publisher = {Springer},
+  address   = {New York, NY},
+  year      = {2006},
+  doi       = {10.1007/0-387-28678-0}
+}
+
+@article{schefzik2013ecc,
+  author    = {Schefzik, Roman and Thorarinsdottir, Thordis L. and Gneiting, Tilmann},
+  title     = {Uncertainty Quantification in Complex Simulation Models Using Ensemble Copula Coupling},
+  journal   = {Statistical Science},
+  volume    = {28},
+  number    = {4},
+  pages     = {616--640},
+  year      = {2013},
+  doi       = {10.1214/13-STS443}
+}
+
+@article{clark2004schaake,
+  author    = {Clark, Martyn and Gangopadhyay, Subhrendu and Hay, Lauren and Rajagopalan, Balaji and Wilby, Robert},
+  title     = {The {S}chaake Shuffle: A Method for Reconstructing Space--Time Variability in Forecasted Precipitation and Temperature Fields},
+  journal   = {Journal of Hydrometeorology},
+  volume    = {5},
+  number    = {1},
+  pages     = {243--262},
+  year      = {2004},
+  doi       = {10.1175/1525-7541(2004)005<0243:TSSAMF>2.0.CO;2}
+}
+
+@incollection{embrechts2002correlation,
+  author    = {Embrechts, Paul and McNeil, Alexander J. and Straumann, Daniel},
+  title     = {Correlation and Dependence in Risk Management: Properties and Pitfalls},
+  booktitle = {Risk Management: Value at Risk and Beyond},
+  editor    = {Dempster, M. A. H.},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  pages     = {176--223},
+  year      = {2002},
+  doi       = {10.1017/CBO9780511615337.008}
+}
+
+@article{demarta2005t,
+  author    = {Demarta, Stefano and McNeil, Alexander J.},
+  title     = {The t Copula and Related Copulas},
+  journal   = {International Statistical Review},
+  volume    = {73},
+  number    = {1},
+  pages     = {111--129},
+  year      = {2005},
+  doi       = {10.1111/j.1751-5823.2005.tb00254.x}
+}
+
+@article{wickramasuriya2019mint,
+  author    = {Wickramasuriya, Shanika L. and Athanasopoulos, George and Hyndman, Rob J.},
+  title     = {Optimal Forecast Reconciliation for Hierarchical and Grouped Time Series Through Trace Minimization},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {114},
+  number    = {526},
+  pages     = {804--819},
+  year      = {2019},
+  doi       = {10.1080/01621459.2018.1448825}
+}
+
+@article{panagiotelis2023probabilistic,
+  author    = {Panagiotelis, Anastasios and Gamakumara, Puwasala and Athanasopoulos, George and Hyndman, Rob J.},
+  title     = {Probabilistic forecast reconciliation: Properties, evaluation and score optimisation},
+  journal   = {European Journal of Operational Research},
+  volume    = {306},
+  number    = {2},
+  pages     = {693--706},
+  year      = {2023},
+  doi       = {10.1016/j.ejor.2022.07.040}
+}
+
+%% ===================== Theory =====================
+
+@article{devroye2018total,
+  author    = {Devroye, Luc and Mehrabian, Abbas and Reddad, Tommy},
+  title     = {The total variation distance between high-dimensional {G}aussians with the same mean},
+  journal   = {arXiv preprint arXiv:1810.08693},
+  note      = {Version 7 (2023); earlier versions were titled ``The total variation distance between high-dimensional {G}aussians''},
+  year      = {2018}
+}
+
+@inproceedings{arbas2023polynomial,
+  author    = {Arbas, Jamil and Ashtiani, Hassan and Liaw, Christopher},
+  title     = {Polynomial Time and Private Learning of Unbounded {G}aussian Mixture Models},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {202},
+  pages     = {1018--1040},
+  year      = {2023}
+}
+
+@book{tsybakov2009introduction,
+  author    = {Tsybakov, Alexandre B.},
+  title     = {Introduction to Nonparametric Estimation},
+  series    = {Springer Series in Statistics},
+  publisher = {Springer},
+  address   = {New York, NY},
+  year      = {2009},
+  doi       = {10.1007/b13794}
+}
+
+@book{cover2006elements,
+  author    = {Cover, Thomas M. and Thomas, Joy A.},
+  title     = {Elements of Information Theory},
+  edition   = {2nd},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2006},
+  doi       = {10.1002/047174882X}
+}
+
+%% ===================== Decision-focused =====================
+
+@article{elmachtoub2022spo,
+  author    = {Elmachtoub, Adam N. and Grigas, Paul},
+  title     = {Smart ``Predict, then Optimize''},
+  journal   = {Management Science},
+  volume    = {68},
+  number    = {1},
+  pages     = {9--26},
+  year      = {2022},
+  doi       = {10.1287/mnsc.2020.3922}
+}
+
+@inproceedings{cai2020zeroq,
+  author    = {Cai, Yaohui and Yao, Zhewei and Dong, Zhen and Gholami, Amir and Mahoney, Michael W. and Keutzer, Kurt},
+  title     = {{ZeroQ}: A Novel Zero Shot Quantization Framework},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {13169--13178},
+  year      = {2020}
+}
+
+@article{nahshan2021loss,
+  author  = {Nahshan, Yury and Chmiel, Brian and Baskin, Chaim and Zheltonozhskii, Evgenii and Banner, Ron and Bronstein, Alex M. and Mendelson, Avi},
+  title   = {Loss Aware Post-Training Quantization},
+  journal = {Machine Learning},
+  volume  = {110},
+  number  = {11--12},
+  pages   = {3245--3262},
+  year    = {2021},
+  doi     = {10.1007/s10994-021-06053-z}
+}
+
+@inproceedings{sahoo2021threshold,
+  author    = {Sahoo, Roshni and Zhao, Shengjia and Chen, Alyssa and Ermon, Stefano},
+  title     = {Reliable Decisions with Threshold Calibration},
+  booktitle = {Advances in Neural Information Processing Systems 34 (NeurIPS)},
+  year      = {2021}
+}
+
+@article{bentaieb2021hierarchical,
+  author  = {Ben Taieb, Souhaib and Taylor, James W. and Hyndman, Rob J.},
+  title   = {Hierarchical Probabilistic Forecasting of Electricity Demand With Smart Meter Data},
+  journal = {Journal of the American Statistical Association},
+  volume  = {116},
+  number  = {533},
+  pages   = {27--43},
+  year    = {2021},
+  doi     = {10.1080/01621459.2020.1736081}
+}
+
+@inproceedings{kim2022revin,
+  author    = {Kim, Taesung and Kim, Jinhee and Tae, Yunwon and Park, Cheonbok and Choi, Jang-Ho and Choo, Jaegul},
+  title     = {Reversible Instance Normalization for Accurate Time-Series Forecasting against Distribution Shift},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+% Verified 2026-12-12 against Crossref / arXiv API / PMLR / BMVC / DTU Orbit.
+
+@article{allen2024calibration,
+  author  = {Allen, Sam and Ziegel, Johanna and Ginsbourger, David},
+  title   = {Assessing the calibration of multivariate probabilistic forecasts},
+  journal = {Quarterly Journal of the Royal Meteorological Society},
+  year    = {2024},
+  volume  = {150},
+  number  = {760},
+  pages   = {1315--1335},
+  doi     = {10.1002/qj.4647},
+  note    = {arXiv:2307.05846}
+}
+
+@article{thorarinsdottir2016multivariate,
+  author  = {Thorarinsdottir, Thordis L. and Scheuerer, Michael and Heinz, Christopher},
+  title   = {Assessing the Calibration of High-Dimensional Ensemble Forecasts Using Rank Histograms},
+  journal = {Journal of Computational and Graphical Statistics},
+  year    = {2016},
+  volume  = {25},
+  number  = {1},
+  pages   = {105--122},
+  doi     = {10.1080/10618600.2014.977447}
+}
+
+@techreport{pinson2013discrimination,
+  author      = {Pinson, Pierre and Tastu, Julija},
+  title       = {Discrimination Ability of the {E}nergy Score},
+  institution = {Technical University of Denmark},
+  type        = {DTU Compute Technical Report},
+  number      = {2013 No. 15},
+  address     = {Kgs. Lyngby, Denmark},
+  year        = {2013},
+  url         = {https://orbit.dtu.dk/files/56966842/tr13_15_Pinson_Tastu.pdf}
+}
+
+@misc{ziel2019multivariate,
+  author        = {Ziel, Florian and Berk, Kevin},
+  title         = {Multivariate Forecasting Evaluation: On Sensitive and Strictly Proper Scoring Rules},
+  year          = {2019},
+  eprint        = {1910.07325},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ME},
+  howpublished  = {arXiv preprint arXiv:1910.07325},
+  url           = {https://arxiv.org/abs/1910.07325}
+}
+
+@article{allen2023weighted,
+  author  = {Allen, Sam and Ginsbourger, David and Ziegel, Johanna},
+  title   = {Evaluating Forecasts for High-Impact Events Using Transformed Kernel Scores},
+  journal = {SIAM/ASA Journal on Uncertainty Quantification},
+  year    = {2023},
+  volume  = {11},
+  number  = {3},
+  pages   = {906--940},
+  doi     = {10.1137/22M1532184}
+}
+
+@article{pinson2009wind,
+  author  = {Pinson, Pierre and Madsen, Henrik and Nielsen, Henrik Aa. and Papaefthymiou, George and Kl{\"o}ckl, Bernd},
+  title   = {From probabilistic forecasts to statistical scenarios of short-term wind power production},
+  journal = {Wind Energy},
+  year    = {2009},
+  volume  = {12},
+  number  = {1},
+  pages   = {51--62},
+  doi     = {10.1002/we.284}
+}
+
+@inproceedings{song2019distribution,
+  author    = {Song, Hao and Diethe, Tom and Kull, Meelis and Flach, Peter},
+  title     = {Distribution Calibration for Regression},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {5897--5906},
+  year      = {2019},
+  url       = {https://proceedings.mlr.press/v97/song19a.html}
+}
+
+@inproceedings{zhao2020individual,
+  author    = {Zhao, Shengjia and Ma, Tengyu and Ermon, Stefano},
+  title     = {Individual Calibration with Randomized Forecasting},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {119},
+  pages     = {11387--11397},
+  year      = {2020},
+  url       = {https://proceedings.mlr.press/v119/zhao20e.html}
+}
+
+@inproceedings{kuleshov2022calibrated,
+  author    = {Kuleshov, Volodymyr and Deshpande, Shachi},
+  title     = {Calibrated and Sharp Uncertainties in Deep Learning via Density Estimation},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {11683--11693},
+  year      = {2022},
+  url       = {https://proceedings.mlr.press/v162/kuleshov22a.html}
+}
+
+@inproceedings{gordon2025mlorq,
+  author    = {Gordon, Ofir and Lapid, Ariel and Cohen, Elad and Yagil, Yarden and Netzer, Arnon and Habi, Hai Victor},
+  title     = {{MLoRQ}: Bridging Low-Rank and Quantization for Transformer Compression},
+  booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
+  year      = {2025},
+  note      = {Paper 668; arXiv:2507.09616},
+  url       = {https://bmvc2025.bmva.org/proceedings/668/}
+}
+
+@misc{tsfmcalib2025,
+  author        = {Adler, Coen and Chang, Yuxin and Draxler, Felix and Abdi, Samar and Smyth, Padhraic},
+  title         = {Beyond Accuracy: Are Time Series Foundation Models Well-Calibrated?},
+  year          = {2025},
+  eprint        = {2510.16060},
+  archivePrefix = {arXiv},
+  howpublished  = {arXiv preprint arXiv:2510.16060},
+  note          = {Published as a conference paper at ICLR 2026},
+  url           = {https://arxiv.org/abs/2510.16060}
+}
+
+@misc{wu2020integer,
+  author        = {Wu, Hao and Judd, Patrick and Zhang, Xiaojie and Isaev, Mikhail and Micikevicius, Paulius},
+  title         = {Integer Quantization for Deep Learning Inference: Principles and Empirical Evaluation},
+  year          = {2020},
+  eprint        = {2004.09602},
+  archivePrefix = {arXiv},
+  howpublished  = {arXiv preprint arXiv:2004.09602},
+  url           = {https://arxiv.org/abs/2004.09602}
+}
+
+@article{dimitriadis2021stable,
+  author  = {Dimitriadis, Timo and Gneiting, Tilmann and Jordan, Alexander I.},
+  title   = {Stable reliability diagrams for probabilistic classifiers},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2021},
+  volume  = {118},
+  number  = {8},
+  pages   = {e2016191118},
+  doi     = {10.1073/pnas.2016191118}
+}
+
+@article{murphy1973new,
+  author  = {Murphy, Allan H.},
+  title   = {A New Vector Partition of the Probability Score},
+  journal = {Journal of Applied Meteorology},
+  year    = {1973},
+  volume  = {12},
+  number  = {4},
+  pages   = {595--600},
+  doi     = {10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2}
+}
+
+@article{ferro2014fair,
+  author = {Ferro, C. A. T.},
+  title = {Fair scores for ensemble forecasts},
+  journal = {Quarterly Journal of the Royal Meteorological Society},
+  year = {2014},
+  volume = {140},
+  number = {683},
+  pages = {1917--1923},
+  doi = {10.1002/qj.2270}
+}
+
+@article{wang2026forecast,
+ author={Wang, Meng-Ke and Gan, Min and Yuan, Fang and Su, Jian-Nan},
+ title={Forecast-Preserving low-bit quantization for transformer-based time-series forecasting},
+ journal={Engineering Applications of Artificial Intelligence},
+ volume={182}, pages={116054}, year={2026}, doi={10.1016/j.engappai.2026.116054}
+}
+@inproceedings{zalouk2025multivariate,
+ author={Zalouk, Sofian and Marx, Charles and Belakaria, Syrine and De Sa, Christopher and Ermon, Stefano},
+ title={Multivariate Calibration is Performative: A Perspective on Pitfalls and Progress},
+ booktitle={ICML Workshop on Foundation Models for Structured Data},
+ year={2025}, url={https://openreview.net/forum?id=kBEwAecyLa}
+}
+@article{lamaakal2025bayesq,
+  author = {Lamaakal, Ismail and Yahyati, Chaymae and Maleh, Yassine and El Makkaoui, Khalid and Ouahbi, Ibrahim},
+  title = {{BayesQ}: Uncertainty-Guided Bayesian Quantization},
+  journal = {arXiv preprint arXiv:2511.08821},
+  year = {2025},
+  doi = {10.48550/arXiv.2511.08821},
+  url = {https://arxiv.org/abs/2511.08821}
+}
+
+
+% Verified against the primary arXiv and PMLR records on 12 December 2026.
+% Copy into the manuscript bibliography when integrating the completed study.
+@misc{hinton2015distilling,
+  author = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  title = {Distilling the Knowledge in a Neural Network},
+  year = {2015},
+  eprint = {1503.02531},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1503.02531}
+}
+
+@inproceedings{menon2021distillation,
+  author = {Menon, Aditya K. and Rawat, Ankit Singh and Reddi, Sashank and Kim, Seungyeon and Kumar, Sanjiv},
+  title = {A Statistical Perspective on Distillation},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {139},
+  pages = {7632--7642},
+  year = {2021},
+  url = {https://proceedings.mlr.press/v139/menon21a.html}
+}
+
+@inproceedings{zhou2021softlabels,
+  author = {Zhou, Helong and Song, Liangchen and Chen, Jiajie and Zhou, Ye and Wang, Guoli and Yuan, Junsong and Zhang, Qian},
+  title = {Rethinking Soft Labels for Knowledge Distillation: A Bias-Variance Tradeoff Perspective},
+  booktitle = {International Conference on Learning Representations},
+  year = {2021},
+  url = {https://arxiv.org/abs/2102.00650}
+}
+
+@inproceedings{phan2026atm,
+  author    = {Phan, Huu-Thanh and Le, Xuan-Bach and Quan, Tho},
+  title     = {Uncertainty-Aware Forecasting and Inventory Optimization for ATM Cash Management in Vietnam},
+  booktitle = {Proceedings of FLINS-ISKE 2026},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {328--346},
+  publisher = {Springer},
+  isbn      = {9789819224968},
+  year      = {2027},
+  address   = {Sydney, Australia},
+  doi       = {10.1007/978-981-92-2497-5_19},
+  volume    = {16756},
+  issn      = {0302-9743},
+}
+
+
+@inproceedings{le2027anchor,
+ author={Le, Xuan-Bach},
+ title={Anchor the Head: Alignment Drift in Open-Vocabulary Segmentation},
+ booktitle={IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+ year={2027}, note={To appear. Author manuscript},
+ url={https://lexuanbach.github.io/publication/WACV2027a.pdf}
+}

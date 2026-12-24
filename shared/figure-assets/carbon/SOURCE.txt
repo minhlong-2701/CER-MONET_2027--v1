@@ -1,0 +1,1 @@
+Pictograms: IBM Carbon Design System @carbon/pictograms v12.89.0 (https://carbondesignsystem.com/elements/pictograms/library/), Apache License 2.0, downloaded from https://unpkg.com/@carbon/pictograms@12.89.0/svg/ on 2026-12-12; converted to PDF with rsvg-convert, unmodified shapes. See LICENSE.

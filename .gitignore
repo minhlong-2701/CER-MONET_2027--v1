@@ -1,0 +1,14 @@
+# Large or licensed files: they come from the 12 December package (see .github/README.md)
+/shared/data/
+/proposals/P03-E2-joint-risk-compression/artifact/results/
+/proposals/P03-E2-joint-risk-compression/artifact/cache/
+/student-output/
+.venv/
+__pycache__/
+.DS_Store
+*.zip
+*.aux
+*.bbl
+*.blg
+*.log
+*.out

@@ -1,0 +1,16 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Final quality and mean serialized weight bytes. Coverage deviation is absolute distance from .80. Maps and buffers are excluded.}\label{tab:resources}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Dataset & Model & \begin{tabular}[b]{@{}c@{}}Fair\\Brier\end{tabular} & MASE & \begin{tabular}[b]{@{}c@{}}Cov.\\dev.\end{tabular} & \begin{tabular}[b]{@{}c@{}}Weight\\bytes\end{tabular}\\\midrule
+Synth-Gauss & FP32 & 0.07090 & 0.6956 & 0.0106 & 933,352\\
+ & \textbf{CER} & 0.07073 & 0.6962 & 0.0104 & 92,242\\
+\addlinespace[2pt]
+Synth-$t_4$ & FP32 & 0.06555 & 0.6502 & 0.0131 & 933,352\\
+ & \textbf{CER} & 0.06471 & 0.6478 & 0.0122 & 91,723\\
+\addlinespace[2pt]
+ETTh1 & FP32 & 0.05540 & 0.7648 & 0.0647 & 655,944\\
+ & \textbf{CER} & 0.05432 & 0.7688 & 0.0627 & 65,562\\
+\addlinespace[2pt]
+Electricity & FP32 & 0.02651 & 0.9742 & 0.0686 & 1,156,200\\
+ & \textbf{CER} & 0.02636 & 0.9995 & 0.0705 & 114,024\\
+\bottomrule\end{tabular}\end{table}

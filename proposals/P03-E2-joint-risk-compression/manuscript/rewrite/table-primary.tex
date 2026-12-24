@@ -1,0 +1,29 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{CER minus each required baseline: fair Brier $\times10^4$ with 95\% intervals and 104-family Holm $p$. Negative favors CER.}\label{tab:primary}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrc@{}}\toprule
+Control & Difference [95\% CI] & Holm $p$ & Win\\\midrule
+\multicolumn{4}{@{}l}{\textit{Synth-Gauss}}\\
+\wintint HAWQ-MSE & -5.68 [-8.45, -2.42] & 0.0104 & \cmark\\
+\wintint Fisher-NLL & -8.33 [-11.46, -5.36] & 0.0104 & \cmark\\
+\wintint TQS-PTQ & -6.77 [-9.54, -3.67] & 0.0104 & \cmark\\
+\wintint CovPres & -11.53 [-15.18, -7.85] & 0.0104 & \cmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{Synth-$t_4$}}\\
+\wintint HAWQ-MSE & -12.73 [-17.06, -9.10] & 0.0104 & \cmark\\
+\wintint Fisher-NLL & -14.37 [-19.17, -10.39] & 0.0104 & \cmark\\
+\wintint TQS-PTQ & -13.99 [-18.70, -10.06] & 0.0104 & \cmark\\
+\wintint CovPres & -17.99 [-22.43, -14.09] & 0.0104 & \cmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{ETTh1}}\\
+\wintint HAWQ-MSE & -11.77 [-18.53, -5.79] & 0.0230 & \cmark\\
+\wintint Fisher-NLL & -15.92 [-24.65, -8.52] & 0.0132 & \cmark\\
+\wintint TQS-PTQ & -13.71 [-21.79, -6.34] & 0.0220 & \cmark\\
+\wintint CovPres & -46.69 [-66.62, -29.52] & 0.0104 & \cmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{Electricity}}\\
+HAWQ-MSE & -8.32 [-21.19, +3.07] & 1.0000 & \xmark\\
+Fisher-NLL & -1.36 [-23.21, +16.13] & 1.0000 & \xmark\\
+TQS-PTQ & -10.45 [-27.17, +4.46] & 1.0000 & \xmark\\
+CovPres & -40.25 [-93.59, +6.96] & 1.0000 & \xmark\\
+\bottomrule\end{tabularx}
+\footnotetext{Shaded \cmark: corrected pass; \xmark: not passed.}\end{table}

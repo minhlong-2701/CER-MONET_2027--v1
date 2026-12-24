@@ -1,0 +1,25 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mixture-only minus matched controls: fair Brier $\times10^4$, 95\% intervals and separate 12-family Holm $p$.}\label{tab:mechanisms}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrc@{}}\toprule
+Control & Difference [95\% CI] & Holm $p$ & Win\\\midrule
+\multicolumn{4}{@{}l}{\textit{Synth-Gauss}}\\
+\wintint Generic & -3.22 [-4.46, -2.19] & 0.0012 & \cmark\\
+\wintint Teacher only & -3.54 [-5.09, -1.89] & 0.0012 & \cmark\\
+\wintint Observed only & -2.89 [-4.80, -0.66] & 0.0063 & \cmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{Synth-$t_4$}}\\
+\wintint Generic & -9.25 [-13.21, -6.01] & 0.0012 & \cmark\\
+\wintint Teacher only & -8.98 [-13.28, -5.41] & 0.0027 & \cmark\\
+\wintint Observed only & -4.12 [-6.82, -1.34] & 0.0066 & \cmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{ETTh1}}\\
+\wintint Generic & -8.66 [-13.67, -3.57] & 0.0048 & \cmark\\
+\wintint Teacher only & -8.43 [-13.45, -3.76] & 0.0066 & \cmark\\
+Observed only & +2.83 [+0.66, +5.40] & 1.0000 & \xmark\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\textit{Electricity}}\\
+Generic & -2.17 [-7.70, +3.32] & 0.8447 & \xmark\\
+Teacher only & +1.60 [-5.65, +8.66] & 1.0000 & \xmark\\
+Observed only & -1.29 [-4.78, +1.95] & 0.8447 & \xmark\\
+\bottomrule\end{tabularx}
+\footnotetext{Shaded \cmark: corrected pass; \xmark: not passed.}\end{table}

@@ -1,0 +1,26 @@
+\section{Objective and scoring}\label{sec:theory}
+\paragraph{Why marginal repair is insufficient.}
+For two Gaussian variables with equal variance $\sigma^2$ and correlation $\rho$, the sum has variance $2\sigma^2(1+\rho)$. For an illustrative pair with means 10 and unit standard deviations, the probability that the sum exceeds 22 is .07865 at $\rho=0$ and .14592 at $\rho=.8$. These are Gaussian calculations, not measured forecasting results. More generally, strictly increasing coordinatewise maps preserve the copula, the joint distribution of marginal probability ranks~\cite{nelsen2006introduction}. Empirical ties and non-strict maps require qualification. Calibrated marginal intervals alone do not specify a joint transport. These standard facts motivate evaluating joint events and do not imply that all observed errors are caused by dependence. The Gaussian dependence-only hybrid used in the premise audit holds FP32 marginals fixed while substituting the quantized model's standardized joint samples.
+
+\paragraph{Independent product objective.}
+Condition on inputs, labels, parameters and fixed calibration maps. Write $m_\alpha=(1-\alpha)\bar t+\alpha y_e$, where bars denote exact smoothed-event probabilities. Squaring one sampled discrepancy would add its sampling variance to the desired squared error. Multiplying two independent discrepancies removes that extra term in expectation. Independent ensembles imply
+\[
+\mathbb E[d_1d_2]=(\bar q-m_\alpha)^2.
+\]
+Teacher/student correlation within an ensemble does not invalidate this identity. Independence is required between the two ensembles. Furthermore,
+\[
+\begin{aligned}
+&(1-\alpha)(\bar q-\bar t)^2+\alpha(\bar q-y_e)^2\\
+&\quad=(\bar q-m_\alpha)^2
++\alpha(1-\alpha)(\bar t-y_e)^2.
+\end{aligned}
+\]
+The last term is constant in student parameters under the stop-gradient convention. The objectives therefore have the same student gradient, conditional on the maps. This is the usual soft/observed-target tradeoff~\cite{menon2021distillation,zhou2021softlabels}, not a new proper score. Intermediate targets deliberately introduce teacher bias. Smoothing further separates the training objective from exact observed-event Brier loss. Refitting maps changes the conditional objective between update blocks.
+
+\paragraph{Finite-ensemble evaluation.}
+For $M$ independent predictive samples, let $\hat p$ be an exact-event frequency. The ordinary score $(\hat p-y_e)^2$ includes model-dependent Monte Carlo variance. We also use the fair Brier correction~\cite{ferro2014fair}
+\[
+\widehat B_{\mathrm{fair}}=(\hat p-y_e)^2-
+\frac{\hat p(1-\hat p)}{M-1},\qquad M>1.
+\]
+Conditional on the outcome, its expectation is $(p-y_e)^2$. A realized fair score may be negative. The correction does not ensure calibration or remove outcome uncertainty. Common random numbers reduce noise in paired comparisons but do not remove the ordinary score's bias. Primary superiority requires the fair and ordinary mean differences to agree in direction. Appendix proofs and independent arithmetic checks document the identities and their implementation.

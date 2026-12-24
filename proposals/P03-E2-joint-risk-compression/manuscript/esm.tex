@@ -1,0 +1,43 @@
+% REWRITE-EDITION
+%% Electronic supplementary material (ESM), compiled separately from main.tex
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\input{preamble}
+\usepackage{placeins}
+\usepackage{longtable}
+% Flow complete comparison tables through pages using the template's caption font.
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\makeatletter
+\renewcommand{\LT@makecaption}[3]{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \tablecaptionfont\raggedright #1{\textbf{#2}\hskip2mm}#3\par\vskip6pt}%
+  \hss}}}
+\makeatother
+% cross-references to the main article (main.tex -> main.pdf)
+\usepackage{xr-hyper}
+\externaldocument{main-labels}[main.pdf]  % main-labels.aux: \newlabel lines of main.aux (build.sh)
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+
+\hypersetup{hypertexnames=false}
+\begin{document}
+
+\title[Appendix: CER]{Appendix to Calibrated Event Refinement for Compact Joint Forecasting}
+
+\author*[1]{\fnm{Xuan-Bach} \sur{Le}}\email{lexuanbach@hcmut.edu.vn}
+\affil*[1]{\orgdiv{Faculty of Computer Science and Engineering}, \orgname{Ho Chi Minh City University of Technology (HCMUT), VNU-HCM}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}}
+
+\abstract{Supporting data and development-role details, objective identities, all 104 primary comparisons, fixed-weight descriptors and independent numerical verification. The article contains the complete method and primary conclusions. Historical studies and extensive bookkeeping are excluded from submission.}
+
+\maketitle
+
+\input{rewrite/appendix}
+
+\bibliography{references}
+
+\end{document}

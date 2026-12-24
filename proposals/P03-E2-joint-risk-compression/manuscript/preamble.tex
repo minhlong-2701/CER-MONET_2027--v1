@@ -1,0 +1,44 @@
+% Shared preamble of main.tex and esm.tex (the electronic supplementary material)
+% Improve justified line spacing while retaining the template fonts and sizes.
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+
+\usepackage{xcolor}
+\usepackage{colortbl}% light row tints in generated tables (loads after xcolor; no option clash)
+\usepackage{pifont}%   \ding{51}/\ding{55} pass/fail marks
+\usepackage{tabularx}% full-column generated tables (rewrite/table-primary, table-mechanisms)
+\definecolor{okgreen}{HTML}{009E73}%  Okabe-Ito green  (shared/VISUAL_STYLE.md)
+\definecolor{okvermil}{HTML}{D55E00}% Okabe-Ito vermilion
+\newcommand{\cmark}{\textcolor{okgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{okvermil}{\ding{55}}}
+\newcommand{\wintint}{\rowcolor{okgreen!12}}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\definecolor{algcomment}{HTML}{0072B2}% Okabe-Ito blue: algorithm comments set apart from steps
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\textcolor{algcomment}{$\triangleright$\ \textit{#1}}}
+\usepackage{listings}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17} % 1.18 is fine on TeX Live >= 2021; 1.17 used to build on TeX Live 2020
+\usepackage{tikz}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+
+\raggedbottom
+
+\input{generated/macros.tex}

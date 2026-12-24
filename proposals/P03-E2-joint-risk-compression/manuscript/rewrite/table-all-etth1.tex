@@ -1,0 +1,38 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\setlength{\LTcapwidth}{.8\linewidth}
+\begin{longtable}{{@{}lrrc@{}}}
+\caption{ETTh1: every primary comparison, fair difference $\times10^4$, 95\% interval and full-family correction.}\label{tab:alletth1}\\
+\toprule Control & Difference [95\% CI] & Holm $p$ & Pass\\\midrule\endfirsthead
+\caption[]{ETTh1: every primary comparison, fair difference $\times10^4$, 95\% interval and full-family correction. (continued).}\\
+\toprule Control & Difference [95\% CI] & Holm $p$ & Pass\\\midrule\endhead
+\midrule\multicolumn{4}{r}{\textit{Continued on next page}}\\\endfoot
+\bottomrule\multicolumn{4}{@{}l@{}}{\tablefootnotefont Shaded \cmark: corrected pass; \xmark: not passed.}\\\endlastfoot
+\wintint U3 & -15.04 [-23.58, -7.80] & 0.0230 & \cmark\\
+\wintint HAWQ-MSE & -11.77 [-18.53, -5.79] & 0.0230 & \cmark\\
+\wintint Fisher-NLL & -15.92 [-24.65, -8.52] & 0.0132 & \cmark\\
+\wintint TQS-PTQ & -13.71 [-21.79, -6.34] & 0.0220 & \cmark\\
+\wintint CovPres & -46.69 [-66.62, -29.52] & 0.0104 & \cmark\\
+\wintint KL-Pres & -17.00 [-25.24, -9.46] & 0.0132 & \cmark\\
+\wintint HAWQ-NLL & -20.26 [-31.03, -10.84] & 0.0132 & \cmark\\
+\wintint HAWQ-MSE+G & -24.50 [-37.36, -13.32] & 0.0132 & \cmark\\
+\wintint TQS-MCKP & -11.47 [-18.08, -5.37] & 0.0287 & \cmark\\
+\wintint JERA & -11.43 [-18.58, -5.05] & 0.0434 & \cmark\\
+\wintint JERA-T & -14.68 [-23.43, -7.49] & 0.0342 & \cmark\\
+\wintint Interaction & -13.34 [-21.02, -6.51] & 0.0396 & \cmark\\
+\addlinespace[2pt]
+\wintint Prior refinement & -12.22 [-17.90, -6.94] & 0.0104 & \cmark\\
+\wintint Prior generic & -12.69 [-18.52, -7.24] & 0.0104 & \cmark\\
+\wintint Prior event & -11.23 [-17.16, -5.89] & 0.0132 & \cmark\\
+\wintint Prior cal. choice & -10.15 [-16.04, -4.84] & 0.0287 & \cmark\\
+\wintint Prior cal. generic & -9.54 [-15.40, -4.21] & 0.0342 & \cmark\\
+\wintint Prior cal. fixed & -10.57 [-16.28, -5.24] & 0.0104 & \cmark\\
+\wintint Prior cal. refit & -11.07 [-17.10, -5.48] & 0.0104 & \cmark\\
+\wintint Prior obs. generic & -11.51 [-18.05, -5.07] & 0.0220 & \cmark\\
+\wintint Prior obs. teacher & -11.28 [-17.55, -5.37] & 0.0220 & \cmark\\
+Prior obs. choice & -0.02 [-0.60, +0.50] & 1.0000 & \xmark\\
+Prior observed & -0.02 [-0.60, +0.50] & 1.0000 & \xmark\\
+\addlinespace[2pt]
+\wintint Generic & -11.51 [-18.05, -5.07] & 0.0220 & \cmark\\
+\wintint Teacher only & -11.28 [-17.55, -5.37] & 0.0220 & \cmark\\
+Observed only & -0.02 [-0.60, +0.50] & 1.0000 & \xmark\\
+\end{longtable}\endgroup
