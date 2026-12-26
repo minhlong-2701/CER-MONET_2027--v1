@@ -1,77 +1,62 @@
-\documentclass[9pt,a4paper]{extarticle}
+% Standalone replacement for plan/CER-test-design.tex. Build twice with pdflatex.
+\documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[scaled=.95]{helvet}\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=16mm,top=9mm,bottom=8mm]{geometry}
-\usepackage{microtype,array,booktabs,tabularx,xcolor,enumitem,titlesec}
-\usepackage[hidelinks,pdftitle={CER re-test design},pdfauthor={Long and Huy}]{hyperref}
-\definecolor{ac}{HTML}{0B5C8A}
-\titleformat{\section}{\normalsize\bfseries\color{ac}}{}{0pt}{}\titlespacing*{\section}{0pt}{5pt}{1pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\pagestyle{empty}
-\setlist[itemize]{leftmargin=11pt,itemsep=1pt,topsep=1pt,parsep=0pt}
-\renewcommand{\arraystretch}{1.05}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{lmodern}
+\usepackage[scaled=.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=16mm,top=13mm,bottom=13mm]{geometry}
+\usepackage{array,booktabs,tabularx,xcolor,microtype}
+\definecolor{navy}{HTML}{14364B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{ink}{HTML}{192F3E}
+\definecolor{muted}{HTML}{405D6B}
+\definecolor{rulecol}{HTML}{AFBFC3}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={Long},pdftitle={CER test design for Huy's review},pdfsubject={MONET 2027. E2-P1 and E2-P2}]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\parthead}[2]{\par\vspace{6pt}{\color{navy}\fontsize{12}{14}\selectfont\bfseries\textcolor{teal}{#1}\hspace{7pt}#2}\par\vspace{1.5pt}}
+\newcommand{\key}[1]{{\color{navy}\bfseries #1}}
+\newcommand{\linebar}{\par\vspace{5pt}{\color{rulecol}\hrule height .55pt}\vspace{4pt}}
+\newcommand{\repo}{https://github.com/minhlong-2701/CER-MONET_2027--v1}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.6pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1.2em}
 \begin{document}
-{\Large\bfseries CER re-test design (review items E2-P1 and E2-P2)}\hfill Draft, 24 December 2026\par
-Long (lead) and Huy. For approval by 28 December 2026, before any new training.
-
-\section{Question}
-Does complete CER give better event probabilities than observed-only refinement when both get the same number of tries, on data this project has not used? In the current paper CER chose from 18 or 24 trained models per run and observed-only from 3 or 4, and CER passed on Synth-t4 only.
-
-\section{What stays fixed}
-This is the paper's current method. None of it is tuned again.
-\begin{itemize}
-\item \textbf{Model:} width 128, two blocks, covariance rank 8, 48-hour history, 6-hour forecast, same training settings.
-\item \textbf{Compression:} at most the bytes of the uniform 3-bit model. The same four rules (U3, HAWQ-MSE, JERA-T, Interaction) choose the bits again on each new training set.
-\item \textbf{Refinement:} 300 Adam steps, learning rate $10^{-4}$, batch 64, event weight 10, maps refitted every 50 steps.
-\item \textbf{Choosing a model:} lowest event error on validation data, with point error (MASE) at most 2\% worse than the full-size model. If no model meets that limit, we take the lowest event error and flag the run.
-\end{itemize}
-
-\section{New data}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}l L L@{}}
-\toprule
-Dataset & \textbf{What is new} & \textbf{Runs}\\\midrule
-Synth-Gauss, Synth-t4 & Same simulated processes, new histories. Each run gets its own training, calibration and validation history (seeds 71000--71009 and 72000--72009). & 10 runs $\times$ 16 new test paths (seeds 81000--81015 and 82000--82015)\\
-Electricity & 16 clients drawn once at random (seed 2027) from the 273 usable clients the paper did not use. Same date splits. & 10 runs, one test period\\
-ETTh2 & A second transformer station from the makers of ETTh1. Same settings, split and event rules as ETTh1. & 10 runs, one test period\\\bottomrule
-\end{tabularx}\par
-The model seeds are 10--19 (the paper used 0--4). This is twice the paper's 5 runs and 8 test paths.
-
-\section{Equal tries}
-All methods start from the same trained model, bit settings, data and selection rule in each run.
-\begin{itemize}
-\item \textbf{Complete CER:} its six versions (generic, teacher-only, observed-only, and mixtures .25, .50, .75), one training each.
-\item \textbf{Observed-only and teacher-only:} six trainings each, which differ only in their random seed. The first uses the same seed as CER.
-\end{itemize}
-So each method chooses from the same number of models (18 or 24 if there are again 3 or 4 bit settings).
-
-\section{Score and tests}
-The score is the fair Brier score averaged over the 31 events, from 1,600 forecast samples (lower is better). We use the paper's bootstrap: 10,000 resamples over runs and test paths, or over runs and 48-hour blocks for real data. Tests are one-sided, with Holm correction inside each family.\par
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}l L l@{}}
-\toprule
-Family & \textbf{Comparison} & \textbf{Tests}\\\midrule
-Main & Complete CER against observed-only & 4 (one per dataset)\\
-Second & Complete CER against teacher-only & 4\\
-Third & Complete CER against HAWQ-MSE, Fisher-NLL, TQS-PTQ and CovPres at the same size & 16\\\bottomrule
-\end{tabularx}\par
-CER \textbf{passes} a test if its fair Brier score is lower, the ordinary Brier score agrees, and the corrected $p<.05$. These families are separate from the paper's 104 and 12 tests, which do not change.
-
-\section{What we will write for each result (main family)}
-\begin{itemize}
-\item \textbf{Passes on at least one simulated and one real dataset:} the gain is confirmed for the datasets where it passed.
-\item \textbf{Passes on only one kind of data:} the claim is limited to that kind. \textbf{Passes nowhere:} we write that no gain was shown and remove the claim.
-\end{itemize}
-The claim against the four standard methods needs CER to beat all four on at least one simulated and one real dataset.
-
-\section{Rules}
-\begin{itemize}
-\item All chosen models are saved with checksums before any test score is computed. Final calibration maps are fitted after that.
-\item We report every dataset and run, with 95\% intervals, MASE, coverage and size, including losses. Nothing is added after seeing scores.
-\item A crashed job is repeated with the same seed and logged. A timing trial uses old ETTh1 data only.
-\end{itemize}
-
-\section{Limits and cost}
-Electricity and ETTh2 cover the same years as the old data, so they are new series but not a new time period. The compression rules and CER itself were developed on the old datasets. We estimate 35 hours running one job at a time, or about two nights with several jobs at once. This comes from the package's logs and has not been measured on our computer.
-
-\section{We need from our supervisor}
-(1) Approval of this design and its computing time. (2) Confirmation that ETTh2 and the other Electricity clients were never used in this project; the package shows no use of either.
+\color{ink}\raggedright\setlength{\parskip}{3pt}\fontsize{10.3}{12.7}\selectfont
+{\color{teal}\bfseries\fontsize{9}{11}\selectfont MONET 2027\quad /\quad E2-P1 AND E2-P2\hfill LONG\quad /\quad 25 DEC 2026}\par
+\vspace{2pt}
+{\color{navy}\bfseries\fontsize{21}{24}\selectfont CER test design}\hfill{\color{muted}\bfseries For Huy's review}\par
+{\fontsize{11}{13.5}\selectfont\key{Does Calibrated Event Refinement (CER) predict joint events more accurately than observed-only training when each method gets six tries per allocation?}}\par
+In the original study, CER could choose from six candidates and observed-only had one. Only Synth-t4 showed a significant gain after correction. We will compare the two selection procedures on fresh data.
+\linebar
+\key{Huy, please reply by noon on 26 December (Vietnam time).} Check for prior use of the real series, overlap across the eight time blocks and any mismatch in search budgets. Send objections or confirm agreement. Long will seek approval before new training.
+\parthead{01}{Which data will count as new?}
+\key{40 dataset and seed combinations.} Use model seeds 10--19 on each dataset. Estimate scaling, thresholds and seasonal error scales from training rows only. The two simulated datasets contribute 320 run--path pairs. The real series add 20 cases.
+\par\vspace{1pt}
+{\renewcommand{\arraystretch}{1.15}\fontsize{9.8}{11.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}}l@{\hspace{10mm}}Y@{}}
+\toprule[0.6pt]\addlinespace[2pt]
+Synth-Gauss & Use history seeds 71000--71009. Cross each run with paths 81000--81015.\\[5pt]
+Synth-t4 & Use history seeds 72000--72009. Cross each run with paths 82000--82015.\\[5pt]
+Electricity & Screen on 2012--13 only. Exclude earlier clients and draw 16 once without replacement (seed 2027). Develop and calibrate in Jan--Jun 2014. Test in Jul--Dec 2014.\\[5pt]
+ETTh2 & Verify the station and file. Use ETTh1's seven channels and 12/4/4-month split. Both real datasets test different series over previously studied dates.\\
+\addlinespace[2pt]\bottomrule[0.6pt]
+\end{tabularx}}\par
+\key{Proposed safeguard.} Divide validation into eight consecutive blocks for teacher early stopping, probe calibration, allocation search, allocation ranking, map fitting, weight updates, model selection and final calibration. Leave six forecast origins between roles. Save and hash all selected models before fitting final maps or scoring tests.
+\parthead{02}{How will we match the search?}
+\key{One teacher per run.} Keep 48 hours of input, a six-hour horizon, width 128, two blocks and rank 8. Deduplicate U3, HAWQ-MSE, JERA-T and Interaction allocations under the uniform 3-bit byte ceiling. Share them across methods.
+\par
+\key{Six fits per method per allocation.} CER tries reconstruction, teacher, observed and three mixtures (observed weights .25, .50, .75) with a common seed. Observed-only and teacher-only each get six seeds including that seed. Use 300 Adam steps ($10^{-4}$, batch 64), event weight 10 and map refits every 50 steps for event models. Evaluate the same seven checkpoints per fit. Log runtime separately.
+\par
+\key{Selection.} Minimize validation Brier score with mean absolute scaled error (MASE) capped at 102\% of the full model's MASE. If none qualify, flag the run and select by score alone. Prefer earlier steps, then lower IDs on ties.
+\parthead{03}{What result supports a claim?}
+Use 1,600 paired draws per origin across 31 events. Lower scores are better. Report CER minus control in mean fair Brier score, with marginal 95\% intervals. Use 10,000 paired bootstrap resamples of runs and paths for simulations, or runs and shared 48-hour blocks for real series.
+\par
+\key{Primary test.} Apply Holm across four observed-only comparisons. Correct the four teacher-only and 16 allocation comparisons in separate families. A win requires negative fair and ordinary Brier differences and one-sided adjusted $p<.05$. Keep the two archived families (104 and 12 tests) separate.\par
+\key{Interpretation.} Limit gains to datasets that pass. If none pass, report no demonstrated gain. For the broader allocation claim, CER must beat HAWQ-MSE, Fisher-NLL, TQS-PTQ and CovPres together on at least one synthetic and one real dataset. Report every loss, MASE, coverage error and packed bytes.
+\parthead{04}{Can we finish by 7 January?}
+\key{26--29 Dec.} Time the same old ETTh1 case on the M4 CPU and a 24 GB GPU. Log peak memory. Use the GPU only if it matches the reference decisions and reduces end-to-end time. Otherwise use the CPU. Replace the provisional 35-hour estimate with the pilot forecast. Start fresh runs only after approval.\par
+\key{30 Dec--2 Jan.} Finish approved runs. Retain checkpoints in persistent project storage. \key{3--6 Jan.} Check results and retry failures with the same seeds. If incomplete, report pending tests on 7 January.
+\linebar
+{\fontsize{8.8}{10.3}\selectfont\color{muted}Source revision \href{\repo/tree/ace94028d9b30809a52c2b581c7e1bf9cafdecc7}{ace9402}\quad /\quad \href{\repo/blob/ace94028d9b30809a52c2b581c7e1bf9cafdecc7/plan/CER-test-design.tex}{Original design}\quad /\quad \href{\repo/blob/main/review.md}{Review checklist}\hfill Approval target 28 December 2026}
 \end{document}

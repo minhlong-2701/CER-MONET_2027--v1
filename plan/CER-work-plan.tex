@@ -1,101 +1,192 @@
-\documentclass[10pt,a4paper]{article}
+% Review copy. Huy can record live status in the separate Word checklist.
+% Run pdflatex CER-work-plan.tex twice.
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[scaled=.95]{helvet}\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=18mm,top=15mm,bottom=16mm]{geometry}
-\usepackage{microtype,array,booktabs,tabularx,xcolor,amssymb,enumitem,titlesec,fancyhdr,lastpage}
-\usepackage[hidelinks,pdftitle={CER paper: two-week work plan},pdfauthor={Long and Huy}]{hyperref}
-\definecolor{ac}{HTML}{0B5C8A}
-\titleformat{\section}{\large\bfseries\color{ac}}{}{0pt}{}\titlespacing*{\section}{0pt}{11pt}{4pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
-\setlist[itemize]{leftmargin=12pt,itemsep=2pt,topsep=2pt}
-\renewcommand{\arraystretch}{1.28}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\newcommand{\bx}{$\square$}
-\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize CER work plan, 24 December 2026}\fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
-\newenvironment{tasks}{\tabularx{\linewidth}{@{}c>{\bfseries}lL>{\raggedright\arraybackslash}p{54mm}@{}}
-\toprule & Due & \textbf{Task} & \textbf{Done when}\\\midrule}{\bottomrule\endtabularx}
+\usepackage{lmodern}
+\usepackage[scaled=.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=18mm,top=20mm,bottom=20mm,headheight=15pt,headsep=9pt,footskip=25pt]{geometry}
+\usepackage{array,booktabs,tabularx,xcolor,microtype,fancyhdr}
+\definecolor{navy}{HTML}{14364B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{ink}{HTML}{192F3E}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={CER research team},pdftitle={CER revision plan for Long and Huy}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries MONET 2027\quad /\quad CER RESEARCH PLAN}
+\fancyhead[R]{\small\color{teal}\bfseries 25 DEC 2026 -- 7 JAN 2027}
+\fancyfoot[L]{\small\color{navy}Long and Huy\quad /\quad Mobile Networks and Applications}
+\fancyfoot[R]{\small\thepage\ of 4}
+\renewcommand{\headrulewidth}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\fontsize{14}{16}\selectfont\bfseries\color{teal}#1}\par}
+\newcommand{\titleline}[1]{{\fontsize{20}{24}\selectfont\bfseries\color{navy}#1}\par}
+\newcommand{\tickbox}{\raisebox{.3pt}{\fbox{\rule{0pt}{4pt}\rule{4pt}{0pt}}}\,}
+\setlength{\parindent}{0pt}\setlength{\tabcolsep}{5pt}
 \begin{document}
-{\LARGE\bfseries CER paper: two-week work plan}\par
-{\large Long (lead) and Huy}\par\vspace{4pt}
-\colorbox{ac}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\vspace{2pt}\textbf{New deadline: Thursday 7 January 2027.} A full revised draft goes to our supervisor for review and feedback. The journal deadline is 31 March 2027, which leaves 12 weeks for that feedback.\vspace{2pt}}}
+\raggedright\color{ink}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{1em}
 
-\section{The goal}
-The review says CER is proven better than its simpler ``observed-only'' version on just one of four datasets, and that comparison gave CER more models to choose from. We repeat it on fresh data with equal tries for both sides, answer the other review items, and update the paper. Item numbers in this plan are the E2-P numbers in \texttt{review.md}.
 
-\section{Words used here}
-\begin{itemize}
-\item \textbf{CER} (Calibrated Event Refinement) shrinks a forecasting model, then trains it a little more so it still predicts events well. An \textbf{event} is something like ``total load goes above a limit in hour 3''.
-\item \textbf{Observed-only} trains on what really happened. \textbf{Teacher-only} trains on the large model's predictions. A \textbf{mixture} uses both.
-\item \textbf{Complete CER} picks the best of all six trained versions. \textbf{Mixture-only} picks the best of the three mixtures.
-\item A \textbf{map} corrects the model's predicted ranges. \textbf{Fixed} means set once; \textbf{refitted} means updated during training.
-\item A \textbf{baseline} is another method we compare CER with.
-\end{itemize}
+\titleline{CER revision plan for Long and Huy}
 
-\section{Check-ins}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{27mm}L@{}}
+{\large\itshape Calibrated Event Refinement for Compact Joint Forecasting}\par
+
+\textbf{By Thursday, 7 January 2027,} deliver the paper, supplement and 11 review responses. Test whether CER predicts joint events better than training on observed outcomes alone when both methods can try the same number of models.\par
+
+\textbf{Long is the proposed first author.} Agree on responsibilities together on 25 December. Keep a contribution log and confirm author order together before changing the byline.\par
+
+\topic{Who owns each part}
+
+{\fontsize{10.2}{12.1}\selectfont\setlength{\fboxsep}{1pt}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
-Mon 28 Dec & The supervisor has approved the test design; the code works on one small case; the re-test starts.\\
-Thu 31 Dec & Re-test results are in; Huy's items 3 to 6 are finished.\\
-Mon 4 Jan & Paper and supplement are fully drafted. From here we only check and fix.\\
-Thu 7 Jan & Draft sent to the supervisor.\\\bottomrule
-\end{tabularx}
+\textcolor{navy}{\textbf{Work}} & \textcolor{navy}{\textbf{Long leads the study}} & \textcolor{navy}{\textbf{Huy leads validation}}\\
+\midrule
+\textcolor{navy}{\textbf{Research}} & Design and run the new comparison. Analyze paired results and interpret the findings. & Check the design and replay the archive. Analyze event frequencies, calibration, stability and costs.\\
+\addlinespace[7pt]
+\textcolor{navy}{\textbf{Writing}} & Write the abstract, introduction, method, results, discussion and conclusion. Merge edits in main.tex. & Draft the experimental setup. Edit esm.tex, rewrite/appendix.tex, figures and captions.\\
+\addlinespace[7pt]
+\textcolor{navy}{\textbf{Final checks}} & Reproduce Huy's example, resolve discrepancies and assemble the review package. & Trace every reported number to a result file, fill the response table and verify fixes.\\
+\bottomrule
+\end{tabularx}}\par
 
-\section{Rules we both follow}
-\begin{itemize}
-\item \textbf{Supervisor's OK comes before new training.} His readme asks for this. The one exception is a small timing case on old data, whose scores are not used.
-\item \textbf{If his OK is late:} Long contacts him again on 28 December. If the OK comes by 31 December, the re-test runs then and its tables are due 3 January. If not, the draft still goes out on 7 January with the test design in it and the result marked ``waiting for approval''.
-\item \textbf{Report every result,} including losses. No changing seeds, data or rules after seeing results.
-\item \textbf{Never edit the original results.} New work goes in new folders. Keep the 12 December zip untouched.
-\item \textbf{One owner per file.} In \texttt{manuscript}, Huy edits \texttt{esm.tex}, \texttt{rewrite/appendix.tex} and the figures; Long edits everything else. Huy sends Long any table or paragraph for the main paper as its own file. Tell each other before running \texttt{handoff.py tables}, because it overwrites tables in both papers.
-\item \textbf{Say it early.} If a task will be late, tell the other person that day.
-\end{itemize}
+\topic{Four versions for review}
 
-\section{If time runs short}
-Leave these until after the supervisor's feedback: the accuracy-versus-size curve in item 8, and any extra compression method in item 6. The draft must then say they are still open. Do not cut item 4 or the final number check.
+{\fontsize{10.2}{12.1}\selectfont\setlength{\fboxsep}{1pt}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textcolor{navy}{\textbf{Due}} & \textcolor{navy}{\textbf{Long prepares}} & \textcolor{navy}{\textbf{Huy checks or adds}}\\
+\midrule
+\textcolor{navy}{\textbf{28 Dec\quad v1}} & Test design, code and timing estimate for approval. & Data independence, equal search budgets and replay logs.\\
+\addlinespace[7pt]
+\textcolor{navy}{\textbf{31 Dec\quad v2}} & Results by dataset and the claims they support, or a run status report. & Event counts, map comparison, stability checks and baseline table.\\
+\addlinespace[7pt]
+\textcolor{navy}{\textbf{4 Jan\quad   v3}} & Complete main paper with all tables and references integrated. & Compiled supplement, figures, cost tables and runnable example.\\
+\addlinespace[7pt]
+\textcolor{navy}{\textbf{7 Jan\quad   v4}} & Corrected PDFs, sources and list of decisions still needed. & Checked numbers and all 11 responses with evidence or an open action.\\
+\bottomrule
+\end{tabularx}}\par
 
-\newpage
-\section{Long: the re-test, the main paper, the supervisor}
-\begin{tasks}
-\bx & Fri 25 Dec & Tell the supervisor about the swap (Long on CER) and the 7 January date. Say the test design comes on 26 December and we need his OK by 28 December. Ask who takes GeoSchedule and who will be authors. & Message sent\\
-\bx & Fri 25 Dec & \textbf{Items 1, 2:} write a one-page test design: fixed model, compression settings and calibration steps; fresh data and seeds; CER against observed-only and teacher-only with equal tries; pass/fail rule; computing time needed. & Huy has it by the evening\\
-\bx & Sat 26 Dec & Fix the design using Huy's comments and send it to the supervisor. & Design sent; it does not change once the re-test starts\\
-\bx & Sat 26 Dec & Install the package's Python tools, check the files and reproduce the paper's saved numbers. & \texttt{handoff.py verify} and \texttt{statistics} both say PASS\\
-\bx & Mon 28 Dec & Prepare the re-test code and time one small case on old data. & The small case runs from start to end\\
-\bx & Wed 30 Dec & After the supervisor's OK, run the re-test overnight, 28 to 30 December. Record time and peak memory for each method, for Huy's items 7 and 8. & All runs saved, good and bad\\
-\bx & Thu 31 Dec & Make the result tables. & Every dataset is reported, wins and losses\\
-\bx & Mon 4 Jan & Rewrite the abstract, introduction, method, results and discussion, and add Huy's items 3 to 8. \textbf{Item 10:} limit the claims to the model we tested. & Main paper is 12 pages or fewer, with Huy's parts in\\
-\bx & Wed 6 Jan & Fix what Huy finds. & Final PDF builds and is still 12 pages or fewer\\
-\bx & Wed 6 Jan & \textbf{Item 11:} check the title page, references, journal rules (including whether author names are hidden) and the 31 March date. List what only the supervisor can confirm: funding, competing interests, authors and their contributions, licence, AI use. & List ready to send\\
-\bx & Thu 7 Jan & Send the paper, supplement, reply table and list to the supervisor. & Sent\\
-\end{tasks}
+\textbf{After each version,} Long logs feedback, assigns an owner and sets a due date. The owner links the fix to a page or commit. The other person verifies it. Track open items through the next revision.\par
 
-\newpage
-\section{Huy: checks on saved results, the supplement, final checking}
-\textbf{Start here.} Unzip \texttt{CER-student-project-2026-12-12-001.zip} (3.5 GB; ask Long if you do not have it). You need Python 3.12, and TeX Live to build the PDFs. The package was made on a Mac and is not tested on Windows. In the folder that holds \texttt{readme.md}, run:\par
-{\small\texttt{python3.12 -m venv .venv}\\
-\texttt{.venv/bin/python -m pip install -r requirements.txt}\\
-\texttt{.venv/bin/python handoff.py verify}\\
-\texttt{.venv/bin/python handoff.py statistics}}\par
-Put new code and tables in a new folder there called \texttt{huy-analysis}. Items 3 to 6 use saved results, so they do not wait for the supervisor.\par\vspace{3pt}
-\begin{tasks}
-\bx & Sat 26 Dec & By noon, check Long's test design. Then set up the package as above. & Comments sent; both commands say PASS\\
-\bx & Sun 27 Dec & Write the one-page note the readme asks for: why complete CER and mixture-only are separate comparisons. & Long can explain it back\\
-\bx & Mon 28 Dec & \textbf{Item 4:} count how often each of the 31 events happens in each dataset, and show CER's effect by event type and threshold, with uncertainty ranges. & One table, with rare events marked\\
-\bx & Tue 29 Dec & \textbf{Item 3:} report the saved fixed-map and refitted-map comparison. Refitting is not proven better on any dataset; say so. & One paragraph and one small table\\
-\bx & Wed 30 Dec & \textbf{Item 5:} (a) for ETTh1 and Electricity, repeat the statistics with blocks shorter and longer than the original 48 hours; (b) draw new random forecasts from the saved models and see if the ranking changes. Write down the settings before running. & Two small tables; the original analysis stays as it is\\
-\bx & Thu 31 Dec & \textbf{Item 6:} list how each baseline was adapted, what data it used and what it cost. Explain why AdaRound and BRECQ are in or out. & One table and one paragraph\\
-\bx & Sat 2 Jan & \textbf{Items 7, 8:} total memory (weights, maps, activations, samples), measured peak memory, and search cost, using Long's re-test records. & Two tables; no speed or battery claims\\
-\bx & Sun 3 Jan & \textbf{Item 9:} turn Long's small case into an example with instructions. & It works in a clean folder\\
-\bx & Mon 4 Jan & Update the supplement and figures. & Supplement builds without errors\\
-\bx & Tue 5 Jan & Check every number in the draft against the result files. & List of mistakes sent to Long\\
-\bx & Wed 6 Jan & Check Long's fixes. Fill the reply table, which shows how we answered \texttt{review.md}: what we did, the result and the page. & No open mismatches; 11 rows filled\\
-\end{tasks}
-\par\vspace{6pt}\textbf{Where to look} (inside \texttt{proposals/P03-E2-joint-risk-compression/artifact}):
-\begin{itemize}
-\item \textbf{Item 3:} \texttt{results/review\_recal\_refine\_eval/mechanism\_comparisons.csv}, \texttt{CalRefit@3} against \texttt{CalFixed@3}
-\item \textbf{Item 4:} \texttt{.npz} files in \texttt{results/review\_mixed\_refine\_eval}; event names in \texttt{src/jointeval.py}
-\item \textbf{Item 5b:} write a new script; \texttt{src/review\_mixed\_refine\_eval.py} needs files that are not in the package
-\item \textbf{Item 6:} \texttt{src/alloc.py} and \texttt{src/quant.py}
-\end{itemize}
+The \href{https://github.com/minhlong-2701/CER-MONET_2027--v1/blob/main/plan/CER-work-plan.pdf}{GitHub work plan} lists 31 March 2027 as the \href{https://link.springer.com/collections/jgdheeicda}{MONET collection} deadline.\par
+
+\newpage\titleline{Daily checklist}
+
+Tick your box when your partner has the work. The proposed handoff is \textbf{20:00 Vietnam time} unless a row says otherwise. Report delays the same day and give a new estimate.\par
+
+{\fontsize{9.8}{12.1}\selectfont\setlength{\fboxsep}{1pt}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textcolor{navy}{\textbf{Date}} & \textcolor{navy}{\textbf{Long}} & \textcolor{navy}{\textbf{Huy}}\\
+\midrule
+\textcolor{navy}{\textbf{25 Dec}} & \tickbox{} Confirm the proposed roles. Share the test design with Huy this evening. & \tickbox{} Read the paper and supplement. Flag any overlap between old and new data.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{26 Dec}} & \tickbox{} Revise the design after Huy's comments. Request approval. Replay saved scores. & \tickbox{} Comment by noon. Verify the archive and compare replay logs with Long.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{27 Dec}} & \tickbox{} Implement equal budgets and a tie rule. Check ETTh2 access and data splits. & \tickbox{} Write one page on complete CER versus mixture-only selection and their tests.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{28 Dec}} & \tickbox{} Compare CPU and GPU on old ETTh1. Deliver v1. Start only after approval. & \tickbox{} Deliver counts, prevalence and paired effects for all 31 events. Flag rare cases.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{29 Dec}} & \tickbox{} Monitor jobs. Save settings, memory, run times and any failures by method. & \tickbox{} Compare fixed and refitted maps using saved results. State what remains unclear.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{30 Dec}} & \tickbox{} Check all runs and share logs with Huy. Flag unfinished jobs. & \tickbox{} Test shorter and longer time blocks and fresh predictive draws. Record reversals.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{31 Dec}} & \tickbox{} Deliver v2 with paired scores, intervals, adjusted tests and all losses. & \tickbox{} Compare baseline adaptations, data access and cost. Verify one paired score.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{1 Jan}} & \tickbox{} Reserve for delayed runs or feedback. Draft the discussion using verified data. & \tickbox{} Use the buffer to resolve discrepancies or prepare the cost tables.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{2 Jan}} & \tickbox{} Share available run logs and models by noon. Check resource claims. & \tickbox{} Report peak memory and search cost. Plot score against sample count if ready.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{3 Jan}} & \tickbox{} Finish any delayed tables. Run Huy's example in a clean environment. & \tickbox{} By noon, send one runnable example from training through scoring.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{4 Jan}} & \tickbox{} Merge the main paper and deliver v3. Check the 12-page target and citations. & \tickbox{} Send setup text and figures by noon. Build the supplement.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{5 Jan}} & \tickbox{} Read both PDFs. Match each claim to its evidence and resolve conflicts. & \tickbox{} Audit every number. For each mismatch, send the page, value and source file.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{6 Jan}} & \tickbox{} Apply corrections. Verify declarations, author details and journal requirements. & \tickbox{} Recheck the fixes, rebuild both PDFs and complete the response table on page 4.\\
+\addlinespace[4pt]
+\textcolor{navy}{\textbf{7 Jan}} & \tickbox{} Deliver v4 for review with both PDFs, sources, responses and open decisions. & \tickbox{} Match files to the checked version. Confirm owners for all open items.\\
+\bottomrule
+\end{tabularx}}\par
+
+\textbf{If approval is late,} follow up on 28 December and continue the archived analysis. If approval arrives by 31 December, aim for tables by 3 January. If approval or runs are still pending on 7 January, deliver the draft with the protocol and a list of outstanding results.\par
+
+\newpage\titleline{How to run the comparison}
+
+In the December draft, only Synth-t4 shows a statistically significant gain over observed-only training after correction. Test the result on unused data with equal search budgets.\par
+
+\topic{Both reproduce the original results first}
+
+Edit the \href{https://github.com/minhlong-2701/CER-MONET_2027--v1}{GitHub v1 repository}. Get the models, data and scores from the 12 December ZIP in the shared project folder. Keep the ZIP intact and new results in separate local folders. Keep data and private review notes out of the public repository.\par
+
+Use Python 3.12 on CPU and TeX Live. On a clean extraction, run \textbf{handoff.py verify}, then \textbf{data}, \textbf{smoke} and \textbf{statistics} with the same script. Resolve any mismatch. Compare the 90 archived cases, keeping 104 primary and 12 secondary tests separate.\par
+
+\topic{Long runs the study and Huy checks the design}
+
+Review the test design in this branch together. Before training, confirm the new series were unused and get approval for the data, seeds, compute budget and decision rule.\par
+
+{\fontsize{10.4}{12.1}\selectfont\setlength{\fboxsep}{1pt}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textcolor{navy}{\textbf{Decision}} & \textcolor{navy}{\textbf{What to record before starting}}\\
+\midrule
+\textcolor{navy}{\textbf{Data}} & Use 10 runs per dataset. Generate fresh Synth-Gauss and Synth-t4 histories. Verify ETTh2 and 16 unused Electricity clients. Screen clients on training years only.\\
+\addlinespace[9pt]
+\textcolor{navy}{\textbf{Fairness}} & Per allocation, test all six CER options and six seeded fits each for observed-only and teacher-only. Match the byte limit, training steps, validation access and selection rule.\\
+\addlinespace[9pt]
+\textcolor{navy}{\textbf{Selection}} & Use eight ordered validation blocks. Keep final calibration sealed until every selection is frozen and hashed. Log failures and retry with the same seed.\\
+\addlinespace[9pt]
+\textcolor{navy}{\textbf{Analysis}} & Compare paired fair Brier scores across 31 events. Report 95\% intervals. Apply Holm correction separately to 4 observed-only, 4 teacher-only and 16 allocation comparisons. Require lower fair and ordinary scores and adjusted p $<$ .05 for a win.\\
+\bottomrule
+\end{tabularx}}\par
+
+\topic{Laptop and tool choices}
+
+\textbf{Long's M4 MacBook (16 GB).} Benchmark an old ETTh1 case on the CPU and a 24 GB GPU. Record wall time and peak memory. Use the GPU only if it matches the CPU decisions and saves time. The 35-hour estimate still needs verification.\par
+
+\textbf{Huy's laptop.} Record the OS and RAM. Compare the archived CPU replay with Long's results. Resolve discrepancies before sharing jobs. Keep all competing methods on the same verified hardware.\par
+
+\textbf{Claude Pro.} Long can ask Claude to flag unsupported claims or suggest code tests using approved excerpts. Verify suggestions against sources and logs. Record substantive AI use.\par
+
+\newpage\titleline{Responses to the 11 review items}
+
+Huy selects a status for each \href{https://github.com/minhlong-2701/CER-MONET_2027--v1/blob/main/review.md}{internal review} item in Word. Replace each prompt with what changed and what the results showed. Add the page and source file, or the next action and due date. Long checks each response against its evidence.\par
+
+{\fontsize{9.7}{12.1}\selectfont\setlength{\fboxsep}{1pt}
+\begin{tabularx}{\linewidth}{@{}llYl@{}}
+\toprule
+\textcolor{navy}{\textbf{Item}} & \textcolor{navy}{\textbf{Owner}} & \textcolor{navy}{\textbf{Response to complete}} & \textcolor{navy}{\textbf{Status and location}}\\
+\midrule
+\textcolor{navy}{\textbf{E2-P1}} & Long & Show independent histories, fixed seeds and data roles. Separate fresh results from the archived replay. & \shortstack[l]{Open\\[2pt]Study design}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P2}} & Long & Report all three methods under equal budgets, with paired effects, uncertainty and failed comparisons. & \shortstack[l]{Open\\[2pt]Main results}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P3}} & Huy & Compare fixed and refitted maps. Avoid a causal claim if the comparison changes other factors too. & \shortstack[l]{Open\\[2pt]Map analysis}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P4}} & Huy & Give positive counts, prevalence and effects by event type and threshold, with uncertainty for rare events. & \shortstack[l]{Open\\[2pt]Event table}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P5}} & Huy & Check whether rankings change with new draws and block lengths around 48 hours. Keep the original tests intact. & \shortstack[l]{Open\\[2pt]Sensitivity}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P6}} & Huy & Compare HAWQ, Fisher, TQS and CovPres adaptations and costs. Explain inclusion or exclusion of AdaRound and BRECQ. & \shortstack[l]{Open\\[2pt]Baseline table}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P7}} & Huy & Report peak memory and separate packed weights, maps, activations, sampling and temporary decoding buffers. & \shortstack[l]{Open\\[2pt]Memory table}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P8}} & Huy & Show offline search time and quality versus sampling cost. State what remains unmeasured on a device. & \shortstack[l]{Open\\[2pt]Cost analysis}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P9}} & Huy & Provide a small reproducible run, settings, saved states and maps, hashes and a clean-run log. Record licence status. & \shortstack[l]{Open\\[2pt]Example guide}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P10}} & Long & Explain why the factor penalty depends on representation. Limit the claim to the tested Gaussian head. & \shortstack[l]{Open\\[2pt]Limitations}\\
+\addlinespace[5pt]
+\textcolor{navy}{\textbf{E2-P11}} & Long & Verify metadata, contributions, conflicts, funding, AI use, licence and portal requirements. Flag unconfirmed facts. & \shortstack[l]{Open\\[2pt]Submission notes}\\
+\bottomrule
+\end{tabularx}}\par
+
+\topic{Before sharing v4}
+
+\textbf{Long checks the wording.} Keep the Electricity failures and ETTh1 mixture-only loss visible. Report the initial tolerance failure and the unchanged decisions in the later check. Limit the compression claim to weight storage.\par
+
+\textbf{Huy checks the build.} Use the \href{https://github.com/minhlong-2701/CER-MONET_2027--v1/blob/main/figure-kit/README.md}{figure guide} and check both PDFs at print size. Coordinate before running handoff.py tables because it rewrites tables in both papers.\par
+
+If time runs short, defer the extra baseline or cost curve and record why. Keep the event counts and final number check. Long rechecks the deadline and \href{https://link.springer.com/journal/11036/submission-guidelines}{journal instructions} before submission.\par
+
 \end{document}
